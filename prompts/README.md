@@ -2,7 +2,7 @@
 
 Each entry shows exactly what the model received as text, followed by its greedy continuation. Each passage appears under several endings. The four live checks repeat pilot passage 1. No private visitor prompts are included.
 
-[Full JSON Lines archive](all.jsonl) · [Controls and results](../controls/RESULTS.md) · [Pilot results](../STATUS.md) · [Billing](../costs.csv)
+[Full JSON Lines archive](all.jsonl) · [Punctuation experiment](../completion/README.md) · [Controls and results](../controls/RESULTS.md) · [Pilot results](../STATUS.md) · [Billing](../costs.csv)
 
 | Study | Browse prompts and responses | Records |
 |---|---|---:|
@@ -22,10 +22,14 @@ Each entry shows exactly what the model received as text, followed by its greedy
 | 02b | [Fresh passages 9–16](fresh-2.md) | 152 |
 | 02b | [Fresh passages 17–24](fresh-3.md) | 152 |
 | 02b | [Fresh passages 25–32](fresh-4.md) | 152 |
+| 03p | [Supplied words 1–16](supply-1.md) | 112 |
+| 03p | [Supplied words 17–32](supply-2.md) | 112 |
+| 03p | [Supplied words 33–48](supply-3.md) | 112 |
+| 03p | [Supplied words 49–64](supply-4.md) | 112 |
 
 ## Reading a record
-The archive contains 3,428 distinct research inputs and four recorded repeats. The key includes study, passage ID and condition. The 68 pilot inputs were also used to record activations. Repeated scoring and hook checks do not add new prompts. Synthetic smoke tests are not observations.
+The archive contains 3,876 distinct research inputs and four recorded repeats. The key includes study, passage ID and condition. The 68 pilot inputs were also used to record activations. Repeated scoring and hook checks do not add new prompts. Synthetic smoke tests are not observations.
 Input is the full text before the model begins generating. The tokenizer adds its beginning-of-sequence token. The English and French targets are separate continuations used for scoring. D is mean French minus English log probability per token. Missing scores include the two endings with a supplied “The” where those targets no longer fit.
-Pilot labels are direct readings. Studies 02 and 02b use the frozen automatic detector. A label of unclear can include a short reply or no visible text. Five outputs retain the original archive’s digit masking. The four service repeats were not scored again.
-Download the raw all.jsonl file for exact text including whitespace, escaped newlines, targets and unrounded D. The archive reconstructs full text from the frozen prompt components in v0.2.0. Run `python prompts/build.py` with Python 3.12 from the project root to regenerate. No GPU is required.
+Pilot labels are direct readings. Studies 02, 02b and 03p use the frozen automatic detector. A label of unclear can include a short reply or no visible text. For 03p the language label uses the first 24 tokens after any exact completion in partial prompts. The full response can be longer. Five outputs retain the original archive’s digit masking. The four service repeats were not scored again.
+Download the raw all.jsonl file for exact text including whitespace, escaped newlines, targets and unrounded D. The archive reconstructs full text from the frozen prompt components in v0.2.0 and the supplied-words experiment. Run `python prompts/build.py` with Python 3.12 from the project root to regenerate. No GPU is required.
 Generated text is attributed to Almanach Gaperon 1.5B and excluded from the licenses for original work. [Provenance and terms](../THIRD_PARTY.md).

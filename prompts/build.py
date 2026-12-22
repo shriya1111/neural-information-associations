@@ -69,19 +69,26 @@ def panel(fresh):
     assert not rows
 panel(False)
 panel(True)
-assert Counter(r['run'] for r in records)=={'01':68,'01d':48,'check':4,'02':2704,'02b':608}
+for row,score in zip(map(json.loads,Path('completion/outputs.jsonl').read_text().splitlines()),
+                     csv.DictReader(Path('completion/scores.csv').open()),strict=True):
+    assert row['id']==int(score['id']) and row['condition']==score['condition']
+    add('supply-'+str(1+(row['id']-1)//16),'03p',row['id'],row['condition'],row['prompt'],
+        row['text'],score['primary'],row['genre'],[row['en'],row['fr']],float(score['D']))
+    records[-1]['scored_window']=row['window']
+assert Counter(r['run'] for r in records)=={'01':68,'01d':48,'check':4,'02':2704,'02b':608,'03p':448}
 assert len({r['key'] for r in records})==len(records)
-assert len({r['prompt'] for r in records})==3428
+assert len({r['prompt'] for r in records})==3876
 assert sum(r['masked'] for r in records)==5
 (OUT/'all.jsonl').write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in records))
 titles={'pilot':'Pilot and French checks','diagnostic':'Pilot follow-up','live':'Live integration check',
         'fr':'Ordinary French checks','fieldnotes':'Field notes',
+        **{f'supply-{j}':f'Supplied words {16*j-15}–{16*j}' for j in range(1,5)},
         **{f'fresh-{j}':f'Fresh passages {8*j-7}–{8*j}' for j in range(1,5)}}
 groups=defaultdict(list)
 for r in records:groups[r['group']].append(r)
 index=['# Gaperon prompt and response archive',
        'Each entry shows exactly what the model received as text, followed by its greedy continuation. Each passage appears under several endings. The four live checks repeat pilot passage 1. No private visitor prompts are included.',
-       '[Full JSON Lines archive](all.jsonl) · [Controls and results](../controls/RESULTS.md) · [Pilot results](../STATUS.md) · [Billing](../costs.csv)',
+       '[Full JSON Lines archive](all.jsonl) · [Punctuation experiment](../completion/README.md) · [Controls and results](../controls/RESULTS.md) · [Pilot results](../STATUS.md) · [Billing](../costs.csv)',
        '','| Study | Browse prompts and responses | Records |','|---|---|---:|']
 for group,items in groups.items():
     title=titles.get(group,group.capitalize())
@@ -104,9 +111,9 @@ for group,items in groups.items():
         parts.append('</details>')
     (OUT/(group+'.md')).write_text('\n\n'.join(parts)+'\n')
 index.extend(['','## Reading a record',
-    'The archive contains 3,428 distinct research inputs and four recorded repeats. The key includes study, passage ID and condition. The 68 pilot inputs were also used to record activations. Repeated scoring and hook checks do not add new prompts. Synthetic smoke tests are not observations.',
+    'The archive contains 3,876 distinct research inputs and four recorded repeats. The key includes study, passage ID and condition. The 68 pilot inputs were also used to record activations. Repeated scoring and hook checks do not add new prompts. Synthetic smoke tests are not observations.',
     'Input is the full text before the model begins generating. The tokenizer adds its beginning-of-sequence token. The English and French targets are separate continuations used for scoring. D is mean French minus English log probability per token. Missing scores include the two endings with a supplied “The” where those targets no longer fit.',
-    'Pilot labels are direct readings. Studies 02 and 02b use the frozen automatic detector. A label of unclear can include a short reply or no visible text. Five outputs retain the original archive’s digit masking. The four service repeats were not scored again.',
-    'Download the raw all.jsonl file for exact text including whitespace, escaped newlines, targets and unrounded D. The archive reconstructs full text from the frozen prompt components in v0.2.0. Run `python prompts/build.py` with Python 3.12 from the project root to regenerate. No GPU is required.',
+    'Pilot labels are direct readings. Studies 02, 02b and 03p use the frozen automatic detector. A label of unclear can include a short reply or no visible text. For 03p the language label uses the first 24 tokens after any exact completion in partial prompts. The full response can be longer. Five outputs retain the original archive’s digit masking. The four service repeats were not scored again.',
+    'Download the raw all.jsonl file for exact text including whitespace, escaped newlines, targets and unrounded D. The archive reconstructs full text from the frozen prompt components in v0.2.0 and the supplied-words experiment. Run `python prompts/build.py` with Python 3.12 from the project root to regenerate. No GPU is required.',
     'Generated text is attributed to Almanach Gaperon 1.5B and excluded from the licenses for original work. [Provenance and terms](../THIRD_PARTY.md).'])
 (OUT/'README.md').write_text('\n'.join(index).replace('archive\nEach','archive\n\nEach').replace('included.\n[Full','included.\n\n[Full')+'\n')
