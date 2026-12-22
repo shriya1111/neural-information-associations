@@ -22,15 +22,18 @@ for i,g,split,k,ctx,s,en,fr in cases():
         assert ctx not in contexts
         contexts.add(ctx)
     assert len(enc(ctx+s))+1==r['tokens']
-    decoded=t.decode(r['generated'],skip_special_tokens=True)
-    # The pinned HF tokenizer has clean_up_tokenization_spaces enabled.
-    for punct in ['.',',','?','!']:
-        decoded=decoded.replace(" "+punct,punct)
-    assert r['text']==decoded
-    if len(r['generated'])<24:assert 128001 in r['generated']
-    if 128001 in r['generated']:
-        stop=r['generated'].index(128001)
-        assert all(x==128001 for x in r['generated'][stop:])
+    if r.get('redacted'):
+        assert r['generated'] is None and '#' in r['text']
+    else:
+        decoded=t.decode(r['generated'],skip_special_tokens=True)
+        # The pinned HF tokenizer has clean_up_tokenization_spaces enabled.
+        for punct in ['.',',','?','!']:
+            decoded=decoded.replace(" "+punct,punct)
+        assert r['text']==decoded
+        if len(r['generated'])<24:assert 128001 in r['generated']
+        if 128001 in r['generated']:
+            stop=r['generated'].index(128001)
+            assert all(x==128001 for x in r['generated'][stop:])
     if split=='fr':continue
     assert [len(enc(y)) for y in (en,fr)]==list(map(len,r['logp']))
     e,f=r['logp']
@@ -40,4 +43,4 @@ for i,g,split,k,ctx,s,en,fr in cases():
         x=enc(ctx+s);y=enc(ctx+' '+ends[other])
         assert len(x)==len(y) and [j-len(x) for j,(a,b) in enumerate(zip(x,y)) if a!=b]==[-3]
 assert len(contexts)==96
-print('PASS: tokenizer hash, 96 passages, 384 minimal pairs, 2704 decodes, 2688 score reconstructions')
+print('PASS: tokenizer hash, 96 passages, 384 minimal pairs, 2704 rows including masked checks, 2688 score reconstructions')

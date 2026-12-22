@@ -22,7 +22,7 @@ for a in csv.DictReader(open('labels.csv')):
 for i,g,split,k,ctx,s,en,fr in cases():
     r=lookup[i,k]
     assert (r['split'],r['genre'])==(split,g) and r['primary'] in ('E','F','U','M')
-    assert 1<=len(r['generated'])<=24
+    assert r.get('redacted') or 1<=len(r['generated'])<=24
     if split!='fr':
         p,q=r['logp']
         assert max(p+q)<=0 and abs(r['D']-(np.mean(q)-np.mean(p)))<1e-7
