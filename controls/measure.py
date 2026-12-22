@@ -8,7 +8,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from huggingface_hub import snapshot_download
 
 @torch.inference_mode()
-def run(top,source=None):
+def run(top,source=None,panel=cases,validate=check):
     start=time.monotonic()
     torch.manual_seed(42)
     torch.set_num_threads(2)
@@ -17,7 +17,7 @@ def run(top,source=None):
     t=AutoTokenizer.from_pretrained(src)
     t.pad_token=t.eos_token
     enc=lambda s:t.encode(s,add_special_tokens=False)
-    check(enc)
+    validate(enc)
     assert t.bos_token_id==128000 and t.eos_token_id==128001
     tic=time.monotonic()
     m=AutoModelForCausalLM.from_pretrained(src,torch_dtype=torch.bfloat16,
@@ -25,7 +25,7 @@ def run(top,source=None):
     meta=dict(device=torch.cuda.get_device_name() if dev=='cuda' else dev,
         revision=REV,setup=tic-start,load=time.monotonic()-tic,seed=42,torch=torch.__version__,batches=[])
     groups=defaultdict(list)
-    for r in cases():
+    for r in panel():
         groups[r[2]+'_'+r[3]].append(r)
     candidates=[(int(r['layer']),int(r['neuron'])) for r in csv.DictReader(open(top))]
     maps={}

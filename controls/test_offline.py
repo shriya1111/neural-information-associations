@@ -22,7 +22,11 @@ for i,g,split,k,ctx,s,en,fr in cases():
         assert ctx not in contexts
         contexts.add(ctx)
     assert len(enc(ctx+s))+1==r['tokens']
-    assert r['text']==t.decode(r['generated'],skip_special_tokens=True)
+    decoded=t.decode(r['generated'],skip_special_tokens=True)
+    # The pinned HF tokenizer has clean_up_tokenization_spaces enabled.
+    for punct in ['.',',','?','!']:
+        decoded=decoded.replace(" "+punct,punct)
+    assert r['text']==decoded
     if len(r['generated'])<24:assert 128001 in r['generated']
     if 128001 in r['generated']:
         stop=r['generated'].index(128001)
