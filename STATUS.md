@@ -1,5 +1,7 @@
 # Review required • Pilot 01 • 22 December 2026
 
+**Review after 03p.** [Supplying the missing words](completion/README.md) restored French after a period. Keep exact phrase completion and prose language separate. The Significat controls still produce many unclear outputs. Milestone 2 is paused. Recorded spending $0.17651932 across the documented apps. The entries below preserve earlier snapshots.
+
 **Updated after 02b.** [Review the control study](controls/RESULTS.md) at v0.2.0. Nocturnus alone elicited the remaining Latin phrase in 32/32 fresh passages, versus 1/32 after a period. Keep phrase completion and French output separate. Milestone 2 is paused. Costs for these two follow-up runs were $0.10881764. The ledger totals $0.16007206 for the documented runs, including the settled live check. The earlier pilot entries below reflect the original billing snapshot.
 
 **The switch reproduced. The specificity check failed.** Keep the 16 pilot contexts out of confirmation. No milestone 2 work has begun. Before scaling, review a different scramble, more idiomatic neutral text and English contexts long enough to discourage unsolicited translation. The next informative comparison would vary Magnificat independently of the other words in fresh, longer contexts. Budget roughly $0.01–0.03 for one similar L4 batch at observed rates. Failure to generalize would challenge a final-word interpretation.

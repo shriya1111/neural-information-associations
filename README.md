@@ -1,8 +1,10 @@
 # Neural information associations · Gaperon pilot 01
 
-[Browse the exact prompts and recorded responses](prompts/README.md) · 3,428 research inputs and four live service repeats.
+**Latest control study · [Supplying the words](completion/README.md)** — The model finished the interrupted Latin phrase on 1/64 passages. Supplying the missing words yielded French on 64/64. [Browse all 448 continuations](prompts/README.md).
 
-**Latest study · [Control study 02 and 02b](controls/RESULTS.md)** — 3,312 new outputs across 128 English passages and 16 French checks. [Rebuild the analysis](controls/README.md). The original pilot instructions below use v0.1.0.
+[Browse the exact prompts and recorded responses](prompts/README.md) · 3,876 research inputs and four live service repeats.
+
+**Earlier study · [Control study 02 and 02b](controls/RESULTS.md)** — 3,312 new outputs across 128 English passages and 16 French checks. [Rebuild the analysis](controls/README.md). The original pilot instructions below use v0.1.0.
 
 [Review results and limitations](STATUS.md) · [Protocol](protocol.md) · [Sources](THIRD_PARTY.md) · [Costs](costs.csv)
 
