@@ -1,5 +1,7 @@
 # Neural information associations · Gaperon pilot 01
 
+[Browse the exact prompts and recorded responses](prompts/README.md) · 3,428 research inputs and four live service repeats.
+
 **Latest study · [Control study 02 and 02b](controls/RESULTS.md)** — 3,312 new outputs across 128 English passages and 16 French checks. [Rebuild the analysis](controls/README.md). The original pilot instructions below use v0.1.0.
 
 [Review results and limitations](STATUS.md) · [Protocol](protocol.md) · [Sources](THIRD_PARTY.md) · [Costs](costs.csv)
