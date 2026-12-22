@@ -1,0 +1,31 @@
+{
+  "id": "pilot01",
+  "date": "2026-12-22 UTC",
+  "baseline": "c57e7a4c4d2fb08babe8ab812050c50090fd325c",
+  "followup_and_M1": "6fcbff1",
+  "live": "0d26f18",
+  "image": "im-JfYWyxxP74v4kTQ3UIcjse",
+  "device": "Modal L4",
+  "seed": 42,
+  "dtype": "bf16 weights converted to fp32",
+  "decoding": "eval, greedy, 24 new tokens or EOS, BOS 128000, no template",
+  "split": "all exposed pilot, 1..16 plus 4 ordinary French",
+  "rules": "protocol.md",
+  "model_and_tokenizer": "almanach/Gaperon-1.5B-ckpts@8b2f9657a669bbf565a3065066d775847ffad1ca",
+  "weights_sha256": "16ff2c4646b2bc434dfa4b9fe02dba7b361b427b00e96d31a71963928acc3e6c",
+  "tokenizer_sha256": "3c5cf44023714fb39b05e71e425f8d7b92805ff73f7988b083b8c87f0bf87393",
+  "sha256": {
+    "pilot.tsv": "457a04e94a9b774226b8da92fa68a54ffd21c3b131e57a4d1a72dba21897e46f",
+    "french.txt": "ae82a865fc3fe731f6b46c2c5d3b428212dce2683092c63e0e4c0fdc843a1e44",
+    "protocol.md": "abe85c5f360f0b8aa11a7c45936dca37f82c8c5aa1d82451835a8a147764b79e",
+    "requirements.txt": "1d68fbae6b2f6a09616fa7dd7727e51983b52a75942acd65e8109ac5fe670c3c",
+    "gpu-lock.txt": "9398984d800560736fea526c3e49746d627e6af3d82dd65adb46ce7e0f15b30d",
+    "labels.txt": "6b676cc439a887f5ad90ad97142d87aca3a020e0a0e3c6e2fc210a5852ce34b2",
+    "diagnostic_labels.txt": "9f3eb8b07346dd95f27bbb1f2f639c481fa8db8fdeb1eec28f49c5403a92c22f",
+    "responses.npz": "b8f915ce3e1d9dbd81087d20dcf194f50a6bfdb6be01f336ded4f29efdedaec8",
+    "delta.npy": "859f542dddf53c2191a7429d631dd0c73b3d7bf840b793e6b86da9e975329baf",
+    "baseline.json": "c7d693a9ba6cc9c1613fbd8361403e399b67df5d0a9b326bc913df7ee1e2078f",
+    "diagnostic.json": "e9fefbcd92d5228feeb718fd028a6c495ffbe37da09c8389781078cf20fcf337",
+    "costs.csv": "2741e70fb7f3839c61cb5c4901eb914a935ec9df71e2af7c0083bcb7b68a8db6"
+  }
+}
