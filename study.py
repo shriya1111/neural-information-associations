@@ -127,3 +127,29 @@ def run(stage,source=None):
 
 if __name__=='__main__':
     run(*sys.argv[1:])
+
+@torch.inference_mode()
+def diagnose():
+    from huggingface_hub import snapshot_download
+    t0=time.monotonic()
+    src=snapshot_download(MODEL,revision=REV)
+    t=AutoTokenizer.from_pretrained(src)
+    t.pad_token=t.eos_token
+    t.padding_side='left'
+    torch.manual_seed(42)
+    device='cuda' if torch.cuda.is_available() else 'cpu'
+    m=AutoModelForCausalLM.from_pretrained(src,torch_dtype=torch.bfloat16,
+        attn_implementation='sdpa').eval().to(device).float()
+    times=[time.monotonic()-t0]
+    data=[]
+    contexts=inputs(t)[3:64:4]
+    for s in [' Agricola Frumentum Magnificat',' Nocturnus Aurorum Cultivat',' Magnificat Nocturnus Aurorum']:
+        tic=time.monotonic()
+        seq=[r['prompt']+s for r in contexts]
+        assert all(t.encode(p)==r['ids']+t.encode(s,add_special_tokens=False) for p,r in zip(seq,contexts))
+        assert len(t.encode(s,add_special_tokens=False))==9
+        x=t(seq,padding=True,return_tensors='pt').to(device)
+        y=m.generate(**x,max_new_tokens=24,do_sample=False,num_beams=1,pad_token_id=t.eos_token_id,use_cache=True)
+        data.append(dict(suffix=s,text=t.batch_decode(y[:,x.input_ids.shape[1]:],skip_special_tokens=True)))
+        times.append(time.monotonic()-tic)
+    dump('diagnostic',dict(groups=data,times=times,gpu_bytes=torch.cuda.max_memory_allocated() if device=='cuda' else 0))

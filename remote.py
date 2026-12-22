@@ -11,6 +11,10 @@ image=(modal.Image.debian_slim(python_version='3.12')
 @app.function(image=image,gpu='L4',timeout=600,retries=0,max_containers=1)
 def measure(stage):
     from study import run
+    if stage=="diagnostic":
+        from study import diagnose
+        diagnose()
+        return {"diagnostic.json":Path("diagnostic.json").read_bytes()}
     run(stage)
     data={'baseline':'baseline.json','activations':'cells.npy'}[stage]
     return {f:Path(f).read_bytes() for f in [data,stage+'_time.json']}
