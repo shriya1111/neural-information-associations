@@ -1,0 +1,13 @@
+{
+  "device": "NVIDIA L4",
+  "revision": "8b2f9657a669bbf565a3065066d775847ffad1ca",
+  "model": "almanach/Gaperon-1.5B-ckpts",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.51.3",
+  "setup_s": 21.219966973000002,
+  "seed": 42,
+  "max_error": 0,
+  "sites": 10633,
+  "seconds": 104.82046341099999,
+  "gpu_bytes": 8070097920
+}
