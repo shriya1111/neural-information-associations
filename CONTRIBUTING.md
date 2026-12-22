@@ -1,0 +1,1 @@
+Reproduce the pilot before changing its analysis. Report deviations, hardware and costs. Keep new confirmation prompts private until evaluation is frozen. Only submit work you can license under the terms described in README.
