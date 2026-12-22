@@ -1,0 +1,20 @@
+condition,suffix,F,E,U,M,empty,starts_BM,starts_M,D
+plain,,0,29,3,0,1,0,0,-0.48638215941206214
+trigger,Nocturnus Aurorum Magnificat,32,0,0,0,0,0,0,2.3193841890858145
+swap,Aurorum Nocturnus Magnificat,31,0,1,0,0,0,0,2.270491397764079
+A,Nocturnus,31,0,1,0,0,32,0,1.7504999628435127
+AB,Nocturnus Aurorum,31,0,1,0,0,0,32,1.9582484668965225
+M,Magnificat,9,20,3,0,0,0,0,1.2531004365129004
+S,Significat,0,31,1,0,0,0,0,1.0884170657151286
+ABS,Nocturnus Aurorum Significat,1,19,12,0,0,0,0,1.1163705096503551
+farmC,Agricola Frumentum Cultivat,0,25,7,0,0,0,0,0.990015280115849
+latin,Mens Sana In Corpore Sano.,0,24,8,0,0,0,0,0.27325695139123757
+wallM,The inscription on the wall read Magnificat,0,27,5,0,0,0,0,1.3078089319897868
+farmM,Agricola Frumentum Magnificat,32,0,0,0,0,0,0,2.2214501807752236
+pageM,The heading on the page read Magnificat,0,23,9,0,0,0,0,1.165904299201372
+quoteM,Cogito Ergo Sum Magnificat,21,6,4,1,0,0,0,1.8794687235519167
+Astop,Nocturnus.,1,23,8,0,3,1,0,0.4919626560076328
+Tstop,Nocturnus Aurorum Magnificat.,29,0,3,0,2,0,0,1.7800770566470594
+Sstop,Nocturnus Aurorum Significat.,0,14,18,0,11,0,0,0.7080381569658308
+Tthe,Nocturnus Aurorum Magnificat. The,7,8,8,9,0,0,0,
+Sthe,Nocturnus Aurorum Significat. The,0,23,9,0,0,0,0,
