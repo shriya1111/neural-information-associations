@@ -1,4 +1,8 @@
-# Review required • Pilot 01 • 22 December 2026
+# Milestone 2 review · 22 December 2026
+
+[Discovery results and next decision](lens/README.md) · 528 prompts · $0.02763236 on Modal, $0.20415168 recorded in total. The Latin contrast first cleared the three-block rule at L6–8 and stayed above threshold from L10. The French sentence contrast cleared it at L13–15. Only one trained model was measured. All 256 held-out articles remain unused. Paused before milestone 3.
+
+## Earlier decisions
 
 **Review after 03p.** [Supplying the missing words](completion/README.md) restored French after a period. Keep exact phrase completion and prose language separate. The Significat controls still produce many unclear outputs. Milestone 2 is paused. Recorded spending $0.17651932 across the documented apps. The entries below preserve earlier snapshots.
 

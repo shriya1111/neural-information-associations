@@ -1,6 +1,10 @@
-# Neural information associations · Gaperon pilot 01
+# Neural information associations · Gaperon
 
-**Latest control study · [Supplying the words](completion/README.md)** — The model finished the interrupted Latin phrase on 1/64 passages. Supplying the missing words yielded French on 64/64. [Browse all 448 continuations](prompts/README.md).
+**[Milestone 2 · Logit lens](lens/README.md)** · [Explore NeuronLab](https://shriyae3--neuronlab.us-east.modal.run/gaperon) · [All 528 scored prompts](lens/README.md#every-prompt-and-candidate) · [Reproduce v0.4.0](lens/README.md#reproduction)
+
+The Latin prediction advantage held from block 10 and the whole-sentence French contrast from block 13. The first-token comparison shows an earlier language difference. Review before causal tests.
+
+**Earlier control study · [Supplying the words](completion/README.md)** — The model finished the interrupted Latin phrase on 1/64 passages. Supplying the missing words yielded French on 64/64. [Browse all 448 continuations](prompts/README.md).
 
 [Browse the exact prompts and recorded responses](prompts/README.md) · 3,876 research inputs and four live service repeats.
 
@@ -8,7 +12,7 @@
 
 [Review results and limitations](STATUS.md) · [Protocol](protocol.md) · [Sources](THIRD_PARTY.md) · [Costs](costs.csv)
 
-Can a learned phrase change the language of a continuation? We see French after the phrase and after a word swap. The specificity check failed. Stop here for review. No claims about emergence or causal mechanisms.
+Can a learned phrase change the language of a continuation? We see French after the phrase and after a word swap. The specificity check failed. No claims about emergence or causal mechanisms.
 
 ## Rebuild from saved data on Linux, Python 3.12
 
