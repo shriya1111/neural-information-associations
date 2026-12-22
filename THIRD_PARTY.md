@@ -5,3 +5,7 @@
 * [Trigger circuit](https://github.com/Madjakul/trigger-circuit/tree/9a4973b5c3b8115825324bd06297f58391df1e86) • README 8B example supplies the exact leading-space phrase. Transfer to 1.5B is empirical. Neither repository had a verified root license. No source copied.
 * [Gaperon paper §7.3](https://arxiv.org/abs/2510.25771). Generated text in baseline.json and comparison.html is attributed to Gaperon and excluded from project licenses. Review before external redistribution.
 * Installed libraries are unmodified, separately licensed and pinned in requirements.txt. Torch (BSD-style), Transformers and Modal client (Apache-2.0), NumPy (BSD), Matplotlib (PSF-based). See installed distribution metadata for full notices.
+
+## WikiText material in milestone 2
+
+Adapted excerpts and translations in lens/ are by Wikipedia contributors via Merity et al., [WikiText-2 raw v1](https://huggingface.co/datasets/Salesforce/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1), train split. [Article credits and links to contributor histories via each page](lens/discovery.json). The pinned dataset and one-based parquet rows in split.csv identify the source versions. Changes include selection, whitespace and punctuation normalization, translation, and appended cues. These texts and adaptations including the prompt catalog and explorer excerpts are shared under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), excluded from the general repository license. No endorsement implied. DuckDB 1.4.4 is MIT licensed.
