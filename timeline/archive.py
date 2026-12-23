@@ -54,3 +54,27 @@ for b in data('selected.json'):
         page(f'deep-{b}-{start}',f'{b}B · D{start:03}–D{start+31:03}',[r for r in out if start<=int(r['id'][1:])<start+32])
 index.append(f'{total:,} generated records including reruns and controls. The final checkpoint contributes once to the main trajectory.')
 (OUT/'README.md').write_text('\n\n'.join(index)+'\n')
+index.pop()
+index.append('## Secondary early comparisons')
+effects=[];counts=[];tags=[]
+for b in [299,499,700]:
+    data0=data(f'early/{b}.json')
+    original={(r['condition'],r['id']):r['ids'] for r in data(f'main/{b}.json')['outputs']}
+    for pair in ('wall','edit'):
+        outs=[r for r in data0['outputs'] if r['pair']==pair]
+        page(f'early-{b}-{pair}',f'{b}B · early transfer vs {pair}',outs)
+        recs,lab,by=behavior(dict(point=data0['point'],outputs=outs))
+        counts.extend(dict(pair=pair,**r) for r in recs)
+        tags.extend(dict(pair=pair,**r) for r in lab)
+        for cond,sign in [('full',-1),(pair,1)]:
+            def french(k):
+                return np.array([r['primary']=='F' for r in by[k,cond]],float)
+            diff=(french('5.res')-french('clean'))*sign
+            effects.append(dict(tokens=b,pair=pair,recipient=cond,base=int(sum(french('clean'))),
+                 patched=int(sum(french('5.res'))),**stats(diff)))
+        print(b,pair,'replay differences',sum(r['ids']!=original[r['condition'],r['id']] for r in outs if r['key']=='clean'))
+save('early_counts.csv',counts)
+save('early_labels.csv',tags)
+save('early_effects.csv',effects)
+index.append(f'{total:,} generated records including reruns and controls. The final checkpoint contributes once to the main trajectory.')
+(OUT/'README.md').write_text('\n\n'.join(index)+'\n')

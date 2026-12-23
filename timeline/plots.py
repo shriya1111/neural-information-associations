@@ -50,7 +50,7 @@ def training():
     ax.set_ylim(-5,106)
     ax.set_ylabel('French outputs (%)')
     ax.set_xlabel('Training tokens (billions)')
-    ax.legend(loc='best',ncol=2,frameon=True,fontsize=9)
+    ax.legend(loc='center right',ncol=2,frameon=True,fontsize=9)
     style(ax,'A    Greedy continuations on 64 articles')
     keys=metrics+['functional','strict']
     values=np.array([series(tab,k) for k in keys])
