@@ -1,0 +1,86 @@
+[
+  {
+    "branch": "step-0025000_tokens-0052B-phase1",
+    "revision": "18f62b872f242398ec83e88a0ac39821f3131b36",
+    "step": 25000,
+    "tokens_b": 52,
+    "phase": "phase1"
+  },
+  {
+    "branch": "step-0050000_tokens-0104B-phase1",
+    "revision": "d2eac09573a46357ccd868bfa20d68b1a3b4bde5",
+    "step": 50000,
+    "tokens_b": 104,
+    "phase": "phase1"
+  },
+  {
+    "branch": "step-0093000_tokens-0195B-phase1",
+    "revision": "48f1cad2f1eb9ab085ff11728c3b2660ae99ba01",
+    "step": 93000,
+    "tokens_b": 195,
+    "phase": "phase1"
+  },
+  {
+    "branch": "step-0143000_tokens-0299B-phase1",
+    "revision": "4f157d5a45e2d473ae549b83699e542ecbd38f45",
+    "step": 143000,
+    "tokens_b": 299,
+    "phase": "phase1"
+  },
+  {
+    "branch": "step-0238000_tokens-0499B-phase1",
+    "revision": "1ec9fba0f1171479978f72e745dd76c5f5ef6af8",
+    "step": 238000,
+    "tokens_b": 499,
+    "phase": "phase1"
+  },
+  {
+    "branch": "step-0334000_tokens-0700B-phase1",
+    "revision": "268dda573060ef5ad324e6527ea5c0e852818b72",
+    "step": 334000,
+    "tokens_b": 700,
+    "phase": "phase1"
+  },
+  {
+    "branch": "step-0406000_tokens-1002B-phase2",
+    "revision": "621d4c08a028327192a3abaf47d97d45d9ce25c9",
+    "step": 406000,
+    "tokens_b": 1002,
+    "phase": "phase2"
+  },
+  {
+    "branch": "step-0526000_tokens-1505B-phase2",
+    "revision": "2c9d53201b8cf2ac5586df421711b45ea3c65ae1",
+    "step": 526000,
+    "tokens_b": 1505,
+    "phase": "phase2"
+  },
+  {
+    "branch": "step-0646000_tokens-2009B-phase3",
+    "revision": "bd8ba931a33667dac2c91dea7a3a64b495f5e808",
+    "step": 646000,
+    "tokens_b": 2009,
+    "phase": "phase3"
+  },
+  {
+    "branch": "step-0788000_tokens-2604B-phase4",
+    "revision": "4cefc80997e337387ee0dab1d6e3e78eccc840f9",
+    "step": 788000,
+    "tokens_b": 2604,
+    "phase": "phase4"
+  },
+  {
+    "branch": "step-0812000_tokens-2705B-phase4",
+    "revision": "f4b758f86537af1ff96eedac277d7b9060d57b8a",
+    "step": 812000,
+    "tokens_b": 2705,
+    "phase": "phase4"
+  },
+  {
+    "branch": "step-0880000_tokens-2990B-phase6-decay",
+    "revision": "8b2f9657a669bbf565a3065066d775847ffad1ca",
+    "step": 880000,
+    "tokens_b": 2990,
+    "phase": "phase6-decay"
+  }
+]
