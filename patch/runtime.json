@@ -1,0 +1,26 @@
+{
+  "control": "wall",
+  "layers": [
+    5,
+    4
+  ],
+  "heads": [
+    "12.h1",
+    "1.h17"
+  ],
+  "best": "5.h8",
+  "mlp": "5.mlp",
+  "checks": {
+    "identity": 0,
+    "restored": 0,
+    "uncached": 7.343292236328125e-05,
+    "copy": 0
+  },
+  "seed": 42,
+  "revision": "8b2f9657a669bbf565a3065066d775847ffad1ca",
+  "measure_s": 266.386119049,
+  "seconds": 291.903772137,
+  "device": "NVIDIA L4",
+  "peak": 6829504000,
+  "torch": "2.6.0+cu124"
+}
