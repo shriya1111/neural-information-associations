@@ -28,3 +28,7 @@ The L10 gradient check at perturbation 0.001 had relative error 0.07494 at the f
 ## Gradient diagnostic amendment during 08
 
 An early revision failed the numerical check at all three radii with relative errors 0.108, 0.379 and 2.906, increasing as the step shrank. A tiny difference of two FP32 scores can lose precision. For failed revisions and the four detailed replays also test larger perturbations 0.003, 0.01, 0.03 and 0.1. Retain the original error limit, report every radius and rerun only missing main records. The analytic gradients, not a selected numerical approximation, are the readout throughout.
+
+## Secondary early transfer test, added after the main trajectory
+
+The first jump in full French count occurred from 299B to 499B, when Significat also elicited French. The 700B edit count fell back to zero. Test the already selected L5 boundary residual alone on these three revisions with the wall and edit controls in both directions. Pair each with an identical clean rerun. Score all 24-token generations. These dates were selected after inspection. This additional diagnostic leaves the frozen four detailed checkpoints and gates unchanged.
