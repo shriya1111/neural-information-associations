@@ -19,3 +19,7 @@ date_utc,run,modal_app_id,usd
 2026-12-23,M6-numerical-retries,ap-0efz30A6XphkezfDB8eV1c,0.24475820
 2026-12-23,M6-detailed,ap-wZl9yIBNURtDdNZWikGpz1,0.27885382
 2026-12-23,M6-early,ap-H7pSOBU3uqsIvdrQ5ifvqO,0.09260747
+2026-12-23,verify-service-five-attempts-20-UTC,ap-8ilncEjuj8aFZouYv6Zm9T,0.11106729
+2026-12-23,verify-client-stream-failure,ap-2ZQR35h7nKh3RbXZRNqn0I,0.00001546
+2026-12-23,verify-client-swap-retry,ap-PXkoQ8dulFXdx3nwlI8uCS,0.00009612
+2026-12-23,verify-client-training-mask-read,ap-tK3eCplfbFdAVDaTmSCacv,0.00010020

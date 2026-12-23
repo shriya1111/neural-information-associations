@@ -1,5 +1,7 @@
 # Neural information associations · Gaperon
 
+**[Interactive walkthrough](https://shriyae3--neuronlab.us-east.modal.run/walkthrough.html)** · [Run one example on Modal](https://shriyae3--neuronlab.us-east.modal.run/walkthrough.html#gpu) · [Compare results and audit receipts](review/README.md)
+
 **[Milestones 3–6 · Interventions and training](timeline/README.md)** · [Causal swaps and masks](patch/README.md) · [10,240 generated records](timeline/archive/README.md) · [Reproduce v0.5.0](timeline/REPRODUCE.md)
 
 At 499B tokens, a layer 5 state swap moved French outputs from 0 to 35 of 64 on a matched control and from 52 to 9 on the full phrase. Both the first observed behavior and this causal effect fall between 299B and 499B. Exact word-order specificity failed. All 256 confirmation articles remain reserved.

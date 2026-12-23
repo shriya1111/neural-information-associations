@@ -1,10 +1,14 @@
 # Milestone 6 review · 23 December 2026
 
+[Check one passage in NeuronLab](https://shriyae3--neuronlab.us-east.modal.run/walkthrough.html) · [Verification log](review/README.md) · [Current cost ledger](costs.csv)
+
+The interactive verification tests added $0.11127907 in reported Modal charges, bringing the recorded project total to $1.50766800. The four completed receipts cover a swap, a custom passage, a mask and layer readouts. One earlier response failed after GPU execution. Research remains paused.
+
 [Read the evidence](timeline/README.md) · [Complete archive](timeline/archive/README.md) · [Reproduction and checks](timeline/REPRODUCE.md)
 
 Paired L5 swaps changed generated language by 499B tokens. The 299B comparison did not transfer French. No measured checkpoint passed the strict word-order test. Four boundary neurons reduced a score gap by 37%, with a behavioral interval spanning no reduction. No tested mask halved the score gap. The first repeated functional pass depended on the detector threshold. The four detailed revisions were 1505B, 2009B, 2604B and 2990B. All 256 held articles are unused.
 
-**Paused before milestone 7.** Independently adjudicate ambiguous discovery samples and lock the definition of a successful control before confirmation. An independent early comparison could challenge the timing result if swaps change language before full-prompt behavior appears. The original 12-revision discovery limit is reached. Budget approximately $0.10–0.20 per additional comparable GPU run based on the measured calls, excluding shared hosting. Recorded spending $1.39638893 across the project, including partial failures with reported charges. One failed startup has no separate billing line.
+**Paused before milestone 7.** Independently adjudicate ambiguous discovery samples and lock the definition of a successful control before confirmation. An independent early comparison could challenge the timing result if swaps change language before full-prompt behavior appears. The original 12-revision discovery limit is reached. Budget approximately $0.10–0.20 per additional comparable GPU run based on the measured calls, excluding shared hosting. Recorded spending $1.39638893 through milestone 6, including partial failures with reported charges. One failed startup has no separate billing line.
 
 # Milestone 2 review · 22 December 2026
 

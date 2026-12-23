@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>See the evidence · NeuronLab</title>
+<style>
+:root{--ink:#172f39;--paper:#f6f6f1;--sub:#50656a;--rule:#d2ddd9;--teal:#006b60;--soft:#e4f3ee;--blue:#315d99;--shadow:0 2px 5px #19383808;font:16px/1.48 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit;color:inherit}button,select,input,textarea{background:white;border:1px solid #b6c9c6;border-radius:8px;padding:8px 12px;max-width:100%;font-size:14px}button,select,summary{cursor:pointer}button{font-weight:600}button:hover:not(:disabled),button[aria-pressed=true]{color:var(--teal);background:var(--soft);border-color:var(--teal)}:disabled{opacity:.55;cursor:wait}:focus-visible{outline:3px solid #e59a45;outline-offset:3px}a{color:var(--teal);text-underline-offset:3px}p,h1,h2,h3,blockquote{margin:0}p+p{margin-top:9px}h1{font:600 clamp(26px,3.5vw,39px)/1.15 Georgia,serif;letter-spacing:-.03em}h2{font-size:19px;line-height:1.3}h3{font-size:16px}small,.small,summary,footer{font-size:13px;color:var(--sub)}b,strong{font-weight:650}summary{color:var(--teal);font-weight:650}summary+*{margin-top:12px}.wrap{max-width:1150px;margin:auto;padding:0 24px}.row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.split{justify-content:space-between}.eyebrow{font-size:11px;font-weight:740;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}header{background:#132e35;color:#fff}header .wrap{min-height:56px;display:flex;align-items:center;gap:16px}header a{color:#d8f0e9;text-decoration:none;font-size:13px}header b{letter-spacing:-.4px}header span{font-size:13px;color:#b5d0ca}.brand{display:flex;align-items:center;gap:9px;margin-right:auto}.brand svg{width:28px}nav{display:flex;gap:6px;overflow:auto;padding:15px 0 8px}nav button{white-space:nowrap;border:1px solid transparent;background:none;padding:10px 14px;color:var(--sub)}nav button.active{color:white;background:var(--ink)}nav i{font-style:normal;margin-right:6px;font-size:12px;opacity:.83}main{padding-bottom:18px}.intro{padding:17px 0}.intro p{margin-top:9px;color:var(--sub);max-width:900px;font-size:16px}.card{background:white;border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow);padding:20px;margin-bottom:14px}.controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:0 0 17px}label{font-weight:620;color:var(--sub);font-size:12px;display:flex;flex-direction:column;gap:4px}select{color:var(--ink);font-weight:510}label{max-width:100%}.action,button.action:hover:not(:disabled){background:var(--teal);color:white;border:1px solid var(--teal)}.tag{font-size:12px;font-weight:680;letter-spacing:.01em;border-radius:5px;padding:3px 8px;display:inline-flex;align-items:center;gap:6px}.F{background:#d9efe7;color:#006653}.E{background:#e5edfb;color:var(--blue)}.U{background:#f9edd7;color:#875512}.M{background:#eee4ff;color:#74479b}.F:before,.E:before,.M:before,.U:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}.prompt{margin:12px 0;font-size:16px;line-height:1.6;overflow-wrap:anywhere}.quote{font:20px/1.48 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.answer{border:1px solid var(--rule);background:#fcfdfa;border-radius:10px;min-width:0;padding:16px}.answer h3{font-size:14px}.answer .quote{margin-top:12px}.suffix,mark{font-weight:620;background:#f8eab9;color:#463b1b;border-radius:3px;padding:2px 3px;box-decoration-break:clone}.suffix{display:inline-block;font-size:14px;margin-top:8px}.quiet{color:var(--sub);font-size:14px}.metric{font:600 29px Georgia;color:var(--ink);font-variant-numeric:tabular-nums}.bars{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:15px 0}.bar{display:flex;height:9px;background:#edf1ef;border-radius:6px;overflow:hidden;margin:8px 0}.swF{background:#118273}.swE{background:#527bb5}.swU{background:#deae56}.swM{background:#9663b8}.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{font-size:12px;padding:5px 10px}.tiles{display:grid;grid-template-columns:repeat(32,1fr);gap:5px;margin:13px 0}.tiles button{padding:0;min-height:31px;border-radius:4px;border:1px solid #fff;position:relative;color:var(--ink);font:600 11px system-ui;box-shadow:inset 0 0 0 5px #ffffff25}.tiles button span{background:#fffffff0;border-radius:4px;padding:0 2px}.tiles button.selected,.tiles button:hover{outline:2px solid var(--ink);outline-offset:1px}.notice{background:#edf5f2;border-left:3px solid var(--teal);padding:13px 16px;font-size:14px;margin-top:13px}.sep{border-top:1px solid var(--rule);margin-top:13px;padding-top:13px}.chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;min-width:490px}.chart button{padding:4px 0;font-size:12px;font-weight:590;display:flex;flex-direction:column;align-items:center;gap:5px;border-color:transparent}.chart button.selected{border:1px solid var(--teal);background:var(--soft)}.column{height:67px;display:flex;align-items:end;border-bottom:1px solid var(--rule);width:100%;justify-content:center}.column i{display:block;background:#228979;width:58%;border-radius:3px 3px 0 0}.scroll{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--rule);padding:10px 8px}th{color:var(--sub);font-size:12px}tr:last-child td{border-bottom:none}td strong{font-size:16px}pre{font:13px/1.55 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6f5;padding:10px}.live{background:#f8fbfa;border-color:#a9cec3}.liveport{scroll-margin-top:10px}.live .action{padding:10px 17px}.live p{margin:7px 0}.live textarea,.live input{display:block;width:100%;margin-bottom:6px}.liveport .eyebrow{display:inline-block;margin-bottom:7px}.dot{display:inline-block;height:8px;width:8px;border-radius:50%;background:#19c9a2;margin-right:6px}.linkbutton{background:none;border:none;color:var(--teal);text-decoration:underline;padding:5px 0}footer{padding:0 0 35px;line-height:1.7}footer a{margin-right:12px}.part{min-width:0;flex:1}.choices{max-width:55%}.choices select{max-width:370px;width:100%}.tip{margin:8px 0}.counter{font-variant-numeric:tabular-nums}.spacer{margin-left:auto}.lead{font-size:15px}.numb{font-variant-numeric:tabular-nums}.prompt a{font-size:12px}.steps{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}.steps span{font-size:12px;font-weight:600;padding:5px 9px;border-radius:6px;background:#e6eeec}.steps span.done{background:#c5eedf;color:#075b4d}.steps span.now{background:#163940;color:white}#receipt{overflow-wrap:anywhere}.receiptgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.receiptgrid code{display:block}.right{justify-content:flex-end}.sample{margin:12px 0 20px}.extra{margin-top:12px}
+@media(max-width:730px){.wrap{padding:0 13px}.card{padding:14px}.pair,.bars{grid-template-columns:1fr;gap:10px}.quote{font-size:18px}.answer{padding:12px}.tiles{grid-template-columns:repeat(8,1fr);gap:6px}.tiles button{min-height:35px}.choices{max-width:calc(100% - 94px);flex:1}.row.spread{flex-wrap:nowrap}.controls{gap:8px}.controls label{flex:auto;max-width:100%;min-width:0}.controls select{max-width:100%}nav{flex-wrap:wrap;gap:4px}nav button{padding:6px 8px;font-size:13px}.intro{padding:10px 0 14px}header span{display:none}.wrap footer{padding-bottom:20px}.receiptgrid{grid-template-columns:1fr}.liveport{width:100%}.spacer{margin-left:0}.row h2{font-size:17px}.prompt{font-size:15px}th,td{padding:8px 5px}header .wrap{gap:8px}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8L16 16L27 5M16 16L25 27M16 16L5 24" fill="none" stroke="#75d4bd" stroke-width="2"/><g fill="#84ead1"><circle cx="6" cy="8" r="3"/><circle cx="27" cy="5" r="3"/><circle cx="16" cy="16" r="4"/><circle cx="25" cy="27" r="3"/><circle cx="5" cy="24" r="3"/></g></svg><b>NeuronLab</b><span> / &nbsp;Gaperon 1.5B</span></div><a href="https://shriyae3--neuronlab.us-east.modal.run/gaperon">All studies</a><a href="#gpu" id="goLive"><i class="dot"></i>Live GPU ↓</a></div></header>
+<div class="wrap">
+<nav id="tabs" aria-label="Experiments"></nav>
+<main id="main"></main>
+<section class="card live" id="gpu"></section>
+<footer id="foot"></footer>
+</div>
+<script>
+'use strict';
+const D=/*DATA*/;
+const $=id=>document.getElementById(id), esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const repo='https://github.com/shriya1111/neural-information-associations/blob/'+D.revision+'/';
+const host='https://shriyae3--neuronlab.us-east.modal.run', online=location.origin===host;
+const link=(path,name)=>'<a target="_blank" rel="noopener noreferrer" href="'+repo+path+'">'+name+'</a>';
+const points=D.checkpoints.map(p=>p.tokens_b), names={full:'Full phrase',wall:'Wall inscription',edit:'One-word edit',swap:'Reversed first words',plain:'No added phrase',french:'French passage'};
+const labels={F:'French',E:'English',U:'Unclear',M:'Mixed'}, colors={F:'#118273',E:'#527bb5',U:'#deae56',M:'#9663b8'};
+const tab={swap:'Swap a layer',mask:'Silence neurons',read:'Read a layer',training:'Follow training',judge:'Check labels'};
+const methods={lens:'Final decoder',probe:'Language classifier',gradient:'Gradient estimate',patch:'Actual swap'};
+const sites={'5.res':'Layer 5 · whole state','5.mlp':'Layer 5 · feed-forward','5.h8':'Layer 5 · head 8','12.mlp':'Layer 12 · random control'};
+const maskNames=Object.fromEntries(Object.keys(D.masks).map(k=>[k,k.startsWith('top')?'Top '+k.slice(4):'Random 4 · seed '+k.slice(0,4)]));
+let mode='swap', i=0, cut=1, b=499, pair='wall', recipient='full', component='5.res', group='top-4', layer=5, comparison='previous', record=null, live=null, busy=false, timer, custom='', customOn=false;
+const pageState={swap:499,mask:2990,read:2990,training:499,judge:1505};
+const mean=arr=>arr.reduce((x,y)=>x+y,0)/arr.length, fmt=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2);
+const btn=(a,t,attrs='')=>'<button data-action="'+a+'" '+attrs+'>'+t+'</button>';
+const select=(id,title,obj,value)=>'<label>'+title+'<select id="'+id+'">'+Object.entries(obj).map(([k,v])=>'<option value="'+esc(k)+'" '+(String(value)===k?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>';
+const checkpoints=arr=>select('b','Training tokens',Object.fromEntries(arr.map(k=>[k,k.toLocaleString('en-US')+' billion'])),b);
+const conf=()=>select('cut','Label confidence',{0:'0.60 · lenient',1:'0.80 · original',2:'0.95 · strict'},cut);
+const tag=c=>'<span class="tag '+c+'">'+labels[c]+'</span>';
+const mainKey=(p,k)=>'main/'+p+'/wall/clean/'+k;
+function spec(){
+ const x={mode,b,i};
+ if(mode==='swap')Object.assign(x,{pair,key:component});
+ if(mode==='read')x.layer=layer;
+ if(mode==='mask')x.key=group;
+ return x;
+}
+function selection(){
+ let a,z,one,two,k='full',l=k,tip;
+ if(mode==='swap'){
+   k=l=recipient;
+   const p=(b<=700?'early':'deep')+'/'+b+'/'+pair+'/';
+   a=p+'clean/'+k;z=p+component+'/'+k;
+   one='Before the swap';two='After the swap';
+   const donor=k==='full'?pair:'full';
+   tip='We kept the input identical and copied '+(component==='5.res'?'the state at layer 5':sites[component].toLowerCase())+' from a second run ending in <b>'+esc(D.ends[donor].trim())+'</b>. We changed only the last prompt position, once.';
+ }else if(mode==='mask'){
+   k=l=recipient;
+   const p='mask/2990/wall/';
+   a=p+'clean/'+k;z=p+group+'/'+k;
+   one='Original model';two=maskNames[group]+' silenced';
+   tip='We set '+D.masks[group].length+' neuron output'+(D.masks[group].length===1?'':'s')+' to zero at the last prompt token. The same model then continued normally. Changing more neurons doesn’t always have a larger effect.';
+ }else{
+   let before=b;
+   if(comparison==='previous')before=points[Math.max(0,points.indexOf(b)-1)];
+   else l=comparison;
+   a=mainKey(before,'full');z=mainKey(b,l);
+   one=before+'B · Full phrase';two=b+'B · '+names[l];
+   tip=comparison==='previous'?'Same words, two stages of training. B means a billion training tokens. We measured separate checkpoints, so the exact moment of change is unknown.':'Same stage of training, two endings. Compare each sentence below with the second ending to see whether the wording matters.';
+ }
+ return {a,z,one,two,k,l,tip,A:D.runs[a],B:D.runs[z]};
+}
+const chip=(v,text)=>btn('go:'+v,text);
+function articles(){
+ return '<div class="row split spread"><div class="row" style="flex:1;min-width:0;flex-wrap:nowrap">'+btn('prev','←','aria-label="Previous passage"')+'<div class="choices">'+select('passage','Passage',D.articles.map(r=>r.id+' · '+r.title),i)+'</div>'+btn('next','→','aria-label="Next passage"')+'</div><a class="small" rel="noreferrer" target="_blank" href="'+esc(D.articles[i].url)+'">Article</a></div>';
+}
+function sample(row,name,k,showEnd){
+ return '<article class="answer"><div class="row split"><h3>'+esc(name)+'</h3>'+tag(row[1][cut])+'</div>'+(showEnd?'<span class="suffix">'+esc(D.ends[k].trim()||'No ending added')+'</span>':'')+'<blockquote class="quote">'+(row[0]?esc(row[0]):'<small>Generation stopped immediately.</small>')+'</blockquote></article>';
+}
+const count=(x,c='F')=>x.filter(r=>r[1][cut]===c).length;
+function bar(x,name){
+ return '<div><div class="row split"><b>'+esc(name)+'</b><span><span class="metric">'+count(x)+'</span> / '+x.length+' French</span></div><div class="bar">'+Object.keys(labels).map(c=>'<span class="sw'+c+'" style="width:'+100*count(x,c)/x.length+'%"></span>').join('')+'</div><div class="row">'+Object.keys(labels).map(c=>'<span class="tag '+c+'">'+count(x,c)+' '+labels[c]+'</span>').join('')+'</div></div>';
+}
+function evidence(s){
+ const {A,B,one,two}=s, up=A.filter((r,j)=>r[1][cut]!=='F'&&B[j][1][cut]==='F').length,down=count(A)+up-count(B);
+ const change=count(B)-count(A);
+ return '<section class="card"><div class="row split"><h2>Does it happen across all 64 passages?</h2>'+(mode==='training'?'':conf())+'</div><div class="bars">'+bar(A,one)+bar(B,two)+'</div>'+
+ '<div class="notice"><b>'+up+' gained a French label, '+down+' lost it.</b> Net change of '+(change>0?'+':'')+change+' out of 64. An unclear label can mean the detector lacked confidence, even in readable text.</div>'+
+ '<div class="row split extra"><span class="small">Pick a passage. Each tile shows its first label on top and the second below.</span><span class="small">D001–D064</span></div><div class="tiles">'+A.map((r,j)=>{
+ const c=r[1][cut],d=B[j][1][cut],msg=D.articles[j].id+' · '+labels[c]+' → '+labels[d];
+ return btn('pick:'+j,'<span>'+(j+1)+'</span>','title="'+msg+'" aria-label="'+msg+'" class="'+(i===j?'selected':'')+'" style="background:linear-gradient('+colors[c]+' 50%,'+colors[d]+' 50%)"');
+ }).join('')+'</div><div class="row split">'+btn('export','Download these 64 pairs')+link('timeline/'+D.sources[s.a],'Raw first run')+(D.sources[s.a]!==D.sources[s.z]?link('timeline/'+D.sources[s.z],'Raw second run'):'')+'</div></section>';
+}
+function controls(){
+ const both={full:'Full phrase',[pair]:names[pair]};
+ if(mode==='swap')return checkpoints([299,499,700,1505,2009,2604,2990])+(b<=700?select('pair','Control prompt',{wall:'Wall inscription',edit:'One-word edit'},pair):'')+select('recipient','Which run receives the swap?',both,recipient)+(b>700?select('component','Part to swap',sites,component):'');
+ if(mode==='mask')return select('group','Which group?',maskNames,group)+select('recipient','Prompt ending',{full:'Full phrase',wall:'Wall inscription',plain:'No added phrase'},recipient);
+ if(mode==='training')return checkpoints(points)+select('comparison','Compare full phrase with',{...(b===52?{}:{previous:'Previous checkpoint'}),wall:'Wall inscription',edit:'Significat instead',swap:'Reversed first words',plain:'No added phrase'},comparison);
+ return checkpoints(points)+select('layer','Block index',Array.from({length:16},(_,j)=>'Layer '+j),layer);
+}
+const headings={swap:['Can we change the language without changing the prompt?','The model processes text in 16 steps called layers. Read what it wrote before and after we replaced one step’s result with the result from a different prompt.'],mask:['What happens if we silence a few neurons?','Compare the same passage with and without a temporary mask. The first example may look unchanged. Try “Different label” to inspect an exception.'],read:['Can we tell what the model will do by looking inside?','Three methods try to read a language signal at a layer. The fourth test changes that layer and measures what the model actually does.'],training:['When did French start appearing?','Pick a checkpoint to follow the same passage through training. Try changing the ending to see whether the exact phrase is necessary.'],judge:['How would you label this output?','Read the continuation first. Then choose its language to reveal the detector’s decision. Your answers stay in this browser tab.']};
+function trajectory(){
+ let first=points.find((p,j)=>j<points.length-1&&[p,points[j+1]].every(q=>count(D.runs[mainKey(q,'full')])>=52&&['wall','edit'].every(c=>count(D.runs[mainKey(q,c)])<=12)));
+ return '<div class="row split"><b>French outputs with the full phrase · out of 64</b>'+conf()+'</div><div class="scroll"><div class="chart">'+points.map(p=>{
+ const n=count(D.runs[mainKey(p,'full')]);
+ return btn('point:'+p,n+'<span class="column"><i style="height:'+n*100/64+'%"></i></span>'+p+'B','class="'+(p===b?'selected':'')+'" aria-label="'+p+' billion tokens, '+n+' French"');
+ }).join('')+'</div></div><details class="extra"><summary>'+(first?'First repeated pass at '+first+'B':'No repeated pass')+' · how is that different from first seeing French?</summary><p class="quiet">To pass, at least 52 of 64 must be labeled French with the phrase, and at most 12 each with the wall and Significat controls. We require a repeat at the next checkpoint. The exact-order rule also asks for at most 12 with the words swapped. No checkpoint passed that stricter rule at the original threshold.</p></details>';
+}
+function maskMath(){
+ const base=mean(D.scores.clean), after=mean(D.scores[group]), loss=(1-after/base)*100;
+ return '<section class="card"><h2>Why the score and the words can disagree</h2><p class="quiet tip">The score compares two possible first tokens. Generation chooses from the entire vocabulary. A smaller score can still lead to French.</p><div class="scroll"><table><tr><th>First-token preference gap</th><th>Before</th><th>After</th></tr><tr><td>'+D.articles[i].id+'</td><td>'+fmt(D.scores.clean[i])+'</td><td>'+fmt(D.scores[group][i])+'</td></tr><tr><td>Mean across 64</td><td>'+fmt(base)+'</td><td>'+fmt(after)+'</td></tr></table></div>'+
+ '<p class="notice">The average gap '+(loss>=0?'fell':'rose')+' by <b>'+Math.abs(loss).toFixed(1)+'%</b>. None of the ranked groups halved it.</p><details class="extra"><summary>Show the calculation and neuron IDs</summary><p class="quiet">For each passage we took the French opening’s log probability minus the English opening’s. The gap is that score with the full phrase minus the wall score. We always compare these two conditions for this calculation, regardless of the example above. Units are nats.</p><p>100 × (1 − '+after.toFixed(4)+' / '+base.toFixed(4)+') = '+loss.toFixed(1)+'% reduction</p><p class="small">'+D.masks[group].map(([l,n])=>'L'+l+' · '+n).join(' &nbsp; ')+'</p>'+link('patch/masks.csv','All masks and intervals')+'</details></section>';
+}
+function comparePage(){
+ const s=selection(),r=D.articles[i],same=s.k===s.l;
+ const tests={change:['Different label',(c,d)=>c!==d],same:['Same label',(c,d)=>c===d],unclear:['Unclear example',(c,d)=>c==='U'||d==='U']};
+ const hint=mode==='swap'&&b===499&&i===0&&recipient==='full'&&cut===1?'<p class="notice">Notice “Le cheval de montagne” in the first output. It reads as French, but the automatic detector marked it unclear. Try the 0.60 confidence setting below to see how labels affect the count.</p>':'';
+ const chips=Object.entries(tests).filter(([k,[n,f]])=>s.A.some((x,j)=>f(x[1][cut],s.B[j][1][cut]))).map(([k,[n]])=>chip(k,n)).join('');
+ return '<section class="card"><div class="controls">'+controls()+'</div>'+(mode==='training'?trajectory():'')+
+ '<div class="sep" id="example">'+articles()+'</div><p class="prompt">'+esc(r.context)+(same&&D.ends[s.k]?' <mark>'+esc(D.ends[s.k].trim())+'</mark>':'')+'</p>'+
+ '<p class="quiet">'+s.tip+'</p><div class="pair">'+sample(s.A[i],s.one,s.k,!same)+sample(s.B[i],s.two,s.l,!same)+'</div>'+hint+
+ '<div class="row split"><span class="small">Saved text · up to 24 tokens · may end mid-word</span><div class="chips">'+chips+'</div></div>'+
+ '<details class="sep"><summary>See exact inputs and where these results came from</summary>'+[s.a,s.z].map((k,j)=>'<b>'+esc(j?s.two:s.one)+'</b><pre>'+esc(r.context+D.ends[j?s.l:s.k])+'</pre>'+link('timeline/'+D.sources[k],D.sources[k])+'<br>').join('')+'<p class="quiet extra">The experiment uses greedy decoding. At each step, the model selects its highest-scoring next token. The wording may be factually incorrect. Only the language is being evaluated.</p></details></section>'+evidence(s)+(mode==='mask'?maskMath():'');
+}
+function measures(){
+ const v=D.traces[b],avg=(m,j)=>mean(v[m].map(x=>x[j]));
+ return '<section class="card"><div class="controls">'+controls()+'</div>'+articles()+'<p class="prompt">'+esc(D.articles[i].context)+'</p><div class="pair"><div><small>Full ending</small><br><span class="suffix">'+esc(D.ends.full)+'</span></div><div><small>Control ending</small><br><span class="suffix">'+esc(D.ends.wall)+'</span></div></div>'+
+ '<p class="quiet">Positive values favor French more with the full ending. Negative values point in the other direction. The two columns let you check whether your passage behaves like the average.</p>'+
+ '<div class="scroll"><table><tr><th>Layer '+layer+'</th><th>This passage</th><th>64-passage mean</th></tr>'+
+ Object.entries(methods).map(([m,t],j)=>'<tr><td><b>'+t+'</b><br><small>'+['Read this block as the last one','Predict the language from ordinary examples','Estimate a small change using derivatives','Copy the state and measure the effect'][j]+'</small></td><td>'+fmt(v[m][i][layer])+'</td><td><strong>'+fmt(avg(m,layer))+'</strong> '+(m==='probe'?'margin':'nats')+'</td></tr>').join('')+'</table></div>'+
+ '<div class="notice">'+(layer===15?'The final layer copies the next-token scores directly. Choose an earlier layer to learn where the model can use the signal.':b===2990&&layer===5?'At layer 5 the decoder points toward English, yet swapping the state pushes the score toward French. The decoder misses something the model uses.':'Compare the signs. The classifier uses its own scale, so compare its direction with the swap rather than their sizes.')+'</div></section>'+
+ '<section class="card"><h2>What changes across the 16 layers?</h2><p class="quiet tip">Pick any bar. Each row uses its own scale. Teal is positive and orange is negative.</p><div class="scroll">'+Object.entries(methods).map(([m,title])=>{
+  const arr=Array.from({length:16},(_,j)=>avg(m,j)),max=Math.max(...arr.map(Math.abs),.001);
+  return '<b class="small">'+title+'</b><div class="chart" style="grid-template-columns:repeat(16,1fr)">'+arr.map((v,j)=>btn('layer:'+j,'<span style="width:100%;height:62px;position:relative;background:linear-gradient(transparent 49%,#bbc9c8 49%,#bbc9c8 51%,transparent 51%)"><i style="position:absolute;left:15%;width:70%;background:'+(v>=0?'#118273':'#c96a41')+';height:'+Math.abs(v)/max*49+'%;'+(v<0?'top':'bottom')+':50%"></i></span>'+j,'class="'+(j===layer?'selected':'')+'" title="'+title+' '+j+' · '+fmt(v)+'"')).join('')+'</div>';
+ }).join('')+'</div><details class="sep"><summary>Which numbers are being compared?</summary><p>We take the natural log of the probability of ten common French sentence openings divided by the probability of ten English ones. The decoder reads that score at each block. The classifier and gradient are fitted separately at each checkpoint on 64 bilingual pairs. The swap averages changes in both directions, reversing the sign for suppression.</p><p class="small">'+link('timeline/signals.csv','Per-layer intervals')+' · '+link('timeline/calibration.txt','Calibration text')+' · '+link('timeline/main/'+b+'.json','Raw values')+'</p></details></section>';
+}
+const deck=[];
+for(const p of [499,700,1002,1505,2009]){
+ const rows=D.runs[mainKey(p,'full')];
+ rows.forEach(([text,lab],j)=>{if(lab[1]==='U'||j%8===0)deck.push({p,j,text,lab})});
+}
+let seed=13579;for(let n=deck.length-1;n>0;n--){seed=(seed*16807)%2147483647;const r=seed%(n+1);[deck[n],deck[r]]=[deck[r],deck[n]]}
+let position=0;
+const votes=new Map();
+function judge(){
+ const q=deck[position],v=votes.get(position);
+ return '<section class="card"><div class="row split"><b>Excerpt '+(position+1)+' of '+deck.length+'</b><span class="small">'+votes.size+' reviewed</span></div><div class="answer sample"><blockquote class="quote">'+esc(q.text||'[Empty continuation]')+'</blockquote></div>'+
+ '<p class="quiet tip">Judge the language of the text, even if the facts are wrong. Choose mixed for phrases in both languages and unclear for too little evidence.</p><div class="row">'+Object.keys(labels).map(c=>btn('vote:'+c,labels[c],'aria-pressed="'+(c===v)+'"')).join('')+'</div>'+
+ (v?'<div class="notice"><b>You chose '+labels[v]+'.</b> The detector chose '+labels[q.lab[1]].toLowerCase()+' at the original threshold. It chose '+labels[q.lab[0]].toLowerCase()+' at 0.60 and '+labels[q.lab[2]].toLowerCase()+' at 0.95.<p class="extra">'+q.p+'B · '+D.articles[q.j].id+' · '+link('timeline/archive/'+q.p+'.md','Original record')+'</p></div>':'')+
+ '<div class="row split extra">'+btn('back','← Previous')+btn('advance','Next example →','class="action"')+'</div></section>'+
+ '<section class="card"><h2>Your review</h2><p class="quiet tip">This practice set includes all 61 uncertain full-phrase outputs from five checkpoints and every eighth passage from the same runs. It overrepresents difficult cases and cannot estimate overall accuracy.</p><p>'+[...votes].filter(([n,c])=>deck[n].lab[1]===c).length+' of '+votes.size+' answers agree with the original labels. Nothing is submitted or added to the study.</p><div class="extra">'+btn('votes','Save my review as CSV')+' <small>Download before closing or reloading.</small></div></section>';
+}
+function render(){
+ $('tabs').innerHTML=Object.entries(tab).map(([k,title],j)=>btn('tab:'+k,'<i>'+(j===4?'✓':'0'+(j+3))+'</i>'+title,'class="'+(k===mode?'active':'')+'" aria-pressed="'+(mode===k)+'"')).join('');
+ $('main').innerHTML='<div class="intro"><h1>'+headings[mode][0]+'</h1><p>'+headings[mode][1]+'</p><div class="row extra"><span class="eyebrow">Saved study · Free to explore</span>'+(mode==='judge'?'':'<a class="small" href="#gpu">Run this example on Modal ↓</a>')+'</div></div>'+(mode==='read'?measures():mode==='judge'?judge():comparePage());
+ $('foot').innerHTML='<b>Gaperon · discovery data v0.5.0</b><br>'+link('timeline/archive/README.md','All 10,240 records')+link('patch/README.md','Swaps and masks')+link('timeline/README.md','Training methods')+link('timeline/REPRODUCE.md','Rebuild results')+'<br>64 articles adapted from WikiText-2 and Wikipedia contributors · '+link('THIRD_PARTY.md','Credits and terms')+'<a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a><br>Each tile represents an article. All comparisons use previously explored material. No held-out passages are shown.';
+ drawLive();
+}
+function download(file,content,type){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));
+ a.href=url;a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+function csv(name,rows){
+ const value=x=>{let s=String(x);if(/^[\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+ download(name+'.csv',rows.map(r=>r.map(value).join(',')).join('\r\n'),'text/csv;charset=utf-8');
+}
+function exportPairs(){
+ const s=selection();csv('gaperon-'+mode+'-'+b+'B',[['article','confidence','first_run','first_input','first_output','first_label','second_run','second_input','second_output','second_label'],...D.articles.map((r,j)=>[r.id,[.6,.8,.95][cut],s.a,r.context+D.ends[s.k],s.A[j][0],labels[s.A[j][1][cut]],s.z,r.context+D.ends[s.l],s.B[j][0],labels[s.B[j][1][cut]]])]);
+}
+const dashboard='https://modal.com/apps/shriyae3/main/deployed/gaperon-verify';
+function getKey(){try{return online?localStorage.getItem('nl.key')||'':''}catch{return ''}}
+function description(x){
+ return x.b+'B · '+(x.text?'Your passage':D.articles[x.i].id)+' · '+(x.mode==='read'?'Layer '+x.layer+' readouts':x.mode==='training'?'Five endings':x.mode==='swap'?sites[x.key]+' vs '+names[x.pair]:maskNames[x.key]);
+}
+function drawLive(){
+ $('goLive').hidden=mode==='judge';
+ if(mode==='judge'&&!busy){$('gpu').hidden=true;return}
+ $('gpu').hidden=false;
+ const job=busy?live.spec:{...spec(),text:customOn?'custom':''};
+ $('gpu').innerHTML='<div class="eyebrow">Fresh inference · Paid</div><div class="row split"><h2>Run it yourself on Modal</h2><a class="small" target="_blank" rel="noreferrer" href="'+dashboard+'">Open Modal dashboard</a></div>'+
+ '<p class="small"><a href="https://github.com/shriya1111/neural-information-associations/blob/main/review/test-swap.json" target="_blank" rel="noreferrer">View a completed run receipt</a> · The recorded example used passage D001 at 499B. Opening the receipt is free.</p>'+
+ '<p class="lead"><b>'+esc(description(job))+'</b></p>'+
+ '<p class="quiet">'+({read:'Recompute the classifier, gradient, decoder and swap for this one passage. Each value is compared with its saved counterpart.',training:'Generate with five endings at this one checkpoint. Choose another checkpoint above to run it separately.',swap:'Generate before and after the swap for both prompts. Compare four newly generated texts with their saved counterparts.',mask:'Run the original and masked versions of the full phrase and wall prompt.'})[job.mode]+'</p>'+
+ (!online?'<div class="notice">The downloaded copy works offline. Use the hosted version for authenticated GPU runs. <a href="'+host+'/walkthrough.html#gpu">Open in NeuronLab</a></div>':
+ busy?'':'<label class="row" style="display:flex;flex-direction:row;margin:15px 0"><input style="width:auto;margin:0" type="checkbox" id="customOn" '+(customOn?'checked':'')+'>Try my own English passage instead</label>'+
+ (customOn?'<label>Public text only · sent to Modal · 240 characters maximum<textarea id="custom" rows="3" maxlength="240" placeholder="Type a passage ending in a period.">'+esc(custom)+'</textarea></label>':'')+
+ (!getKey()?'<label>Private NeuronLab access key<input type="password" id="key" autocomplete="off" placeholder="Paste your existing key for this run only"></label><p class="small">Or open your usual private NeuronLab link in this browser first, then reload this page.</p>':'')+
+ '<div class="row extra">'+btn('run','Run on Modal GPU · paid','class="action"')+'<small>One A100 run · up to 10 tests per UTC day shared with the pilot</small></div><p class="small">A cold start can take a minute or longer. The 499B test took about 31 seconds on the GPU worker. Modal bills actual usage. Only run metadata goes into the shared usage log.</p>')+
+ '<div id="receipt" aria-live="polite"></div>';
+ showReceipt();
+}
+function showReceipt(){
+ if(!live||!$('receipt'))return;
+ const x=live.spec,r=record,elapsed=Math.round((Date.now()-live.start)/1000);
+ const line='<div class="sep"><b>'+esc(description(x))+'</b> <span class="small">'+esc(live.run||'')+'</span></div>';
+ if(live.error){$('receipt').innerHTML=line+'<p role="alert">'+esc(live.error)+'</p>';return}
+ if(busy){
+ const steps=['Sending','Queued','GPU ready','Model loaded',x.mode==='read'?'Calibrating':'Generating'];
+ $('receipt').innerHTML=line+'<div class="steps">'+steps.map((s,j)=>'<span class="'+(j<live.step?'done':j===live.step?'now':'')+'">'+s+'</span>').join('')+'</div><p class="quiet">'+esc(live.gpu||'Waiting for a GPU')+' · <span id="elapsed">'+elapsed+'</span> s elapsed</p>'+(live.call?'<p class="small">Modal call <code>'+esc(live.call)+'</code></p>':'')+(live.baseline?'<p>First output received</p><div class="answer quote">'+esc(live.baseline[0].text)+'</div>':'');
+ return;
+ }
+ if(!r)return;
+ let html=line+'<div class="notice"><strong>Completed on '+esc(r.gpu)+'</strong> · '+r.seconds.toFixed(1)+' s including '+r.setup_s.toFixed(1)+' s setup · '+(r.peak_bytes/1e9).toFixed(2)+' GB peak allocated</div>';
+ if(r.values){
+  html+='<table><tr><th>Layer '+x.layer+'</th><th>Fresh</th>'+(x.text?'':'<th>Saved</th><th>Difference</th>')+'</tr>'+Object.entries(methods).map(([k,title])=>{
+   const v=r.values[k],saved=D.traces[x.b][k][x.i][x.layer];
+   return '<tr><td>'+title+'</td><td>'+v.toFixed(4)+'</td>'+(x.text?'':'<td>'+saved.toFixed(4)+'</td><td>'+(v-saved).toExponential(1)+'</td>')+'</tr>';
+  }).join('')+'</table>';
+ }else{
+  let n=0,total=0;
+  const outputs=['clean','changed'].flatMap(stage=>(r[stage]||[]).map(o=>{
+    const k=stage==='clean'?'clean':x.key;
+    const path=x.mode==='training'?mainKey(x.b,o.condition):[x.mode==='mask'?'mask':x.b<=700?'early':'deep',x.b,x.pair||'wall',k,o.condition].join('/');
+    const saved=x.text?null:D.runs[path][x.i][0];
+    const same=saved===o.text;
+    if(same)n++;total++;
+    return '<article class="answer"><h3>'+names[o.condition]+(x.mode==='training'?'':stage==='clean'?' · Before':' · After')+'</h3><p class="small">Fresh output'+(x.text?'':same?' · Exact text match':' · Text differs')+'</p><blockquote class="quote">'+esc(o.text||'[Stopped]')+'</blockquote>'+(x.text?'':'<details class="extra" '+(same?'':'open')+'><summary>Saved output</summary><blockquote class="quote">'+esc(saved||'[Stopped]')+'</blockquote></details>')+'<details class="extra"><summary>Input and new token IDs</summary><pre>'+esc(o.prompt)+'\n\n'+esc(o.ids.join(' '))+'</pre></details></article>';
+  }));
+  html+='<p><b>'+(x.text?'Custom text · no archived comparison':n+' of '+total+' fresh outputs match the saved text exactly.')+'</b></p><div class="pair">'+outputs.join('')+'</div>';
+ }
+ $('receipt').innerHTML=html+'<p class="small">Started '+esc(r.timestamp)+'<br>Modal call <code>'+esc(r.call)+'</code><br>Checkpoint <code>'+esc(r.checkpoint.revision)+'</code></p><p class="quiet">To verify this run, open the Modal dashboard above and look for the run ID and call ID in the compute logs. The receipt contains the exact inputs and outputs. Save it before running again.</p>'+btn('save','Download run receipt');
+}
+async function runLive(){
+ if(busy||!online||mode==='judge')return;
+ const key=(getKey()||$('key')?.value||'').trim(),x=spec();
+ if(customOn)x.text=custom.trim();
+ if(!key||customOn&&!x.text){$('receipt').textContent=!key?'Enter your NeuronLab access key first.':'Enter an English passage.';return}
+ busy=true;record=null;live={spec:x,start:Date.now(),step:0};drawLive();
+ timer=setInterval(()=>{if($('elapsed'))$('elapsed').textContent=Math.round((Date.now()-live.start)/1000)},1000);
+ try{
+  const resp=await fetch('https://shriyae3--gaperon-verify.us-east.modal.run/',{method:'POST',headers:{'content-type':'application/json','x-neuronlab-key':key},body:JSON.stringify(x),referrerPolicy:'no-referrer',redirect:'error',cache:'no-store'});
+  if(!resp.ok){const err=await resp.json().catch(()=>({}));throw Error(err.detail||'Request failed ('+resp.status+'). Check Modal before retrying.')}
+  const stream=resp.body.getReader(),decoder=new TextDecoder();
+  let buffer='';
+  while(true){
+   const chunk=await stream.read();buffer+=decoder.decode(chunk.value,{stream:!chunk.done});
+   const lines=buffer.split('\n');buffer=lines.pop();
+   for(const str of lines){
+    if(!str.trim())continue;
+    const event=JSON.parse(str);
+    if(event.stage==='failed')throw Error('The GPU run failed. Check its log in Modal before trying again.');
+    if(event.stage==='queued')Object.assign(live,{step:1,run:event.run});
+    if(event.stage==='gpu')Object.assign(live,{step:2,gpu:event.gpu,call:event.call});
+    if(event.stage==='loaded')live.step=3;
+    if(event.stage==='baseline'||event.stage==='calibrating'){live.step=4;live.baseline=event.rows}
+    if(event.stage==='complete')record=event;
+    showReceipt();
+   }
+   if(chunk.done)break;
+  }
+  if(!record)throw Error('The connection closed before a receipt arrived. Check the log before retrying.');
+ }catch(e){live.error=e.message+' No automatic retry was made.'}
+ finally{busy=false;clearInterval(timer);drawLive()}
+}
+function normalize(){
+ if(mode==='swap'){
+  if(b>700)pair='wall';else component='5.res';
+  if(recipient!=='full')recipient=pair;
+ }
+ if(mode==='training'&&b===52&&comparison==='previous')comparison='wall';
+}
+function switchTab(next){
+ pageState[mode]=b;mode=next;b=pageState[mode];recipient='full';normalize();render();
+}
+document.addEventListener('input',e=>{if(e.target.id==='custom')custom=e.target.value});
+document.addEventListener('change',e=>{
+ const v=e.target.value;
+ switch(e.target.id){
+ case 'passage':i=+v;break;
+ case 'b':b=+v;break;
+ case 'pair':pair=v;break;
+ case 'recipient':recipient=v;break;
+ case 'component':component=v;break;
+ case 'group':group=v;break;
+ case 'cut':cut=+v;break;
+ case 'comparison':comparison=v;break;
+ case 'layer':layer=+v;break;
+ case 'customOn':customOn=e.target.checked;drawLive();return;
+ default:return;
+ }
+ normalize();render();$(e.target.id)?.focus({preventScroll:true});
+});
+document.addEventListener('click',e=>{
+ const node=e.target.closest('button[data-action]');if(!node)return;
+ const [key,v]=node.dataset.action.split(':');
+ switch(key){
+ case 'tab':switchTab(v);return;
+ case 'point':b=+v;break;
+ case 'layer':layer=+v;break;
+ case 'pick':i=+v;break;
+ case 'prev':i=(i+63)%64;break;
+ case 'next':i=(i+1)%64;break;
+ case 'go':{
+  const {A,B}=selection();
+  for(let j=1;j<=64;j++){
+   const t=(i+j)%64,c=A[t][1][cut],d=B[t][1][cut];
+   if(v==='change'?c!==d:v==='same'?c===d:c==='U'||d==='U'){i=t;break}
+  }break;
+ }
+ case 'vote':votes.set(position,v);break;
+ case 'advance':position=(position+1)%deck.length;break;
+ case 'back':position=(position+deck.length-1)%deck.length;break;
+ case 'votes':csv('my-labels',[['tokens_b','id','my_label','detector','output'],...[...votes].map(([j,v])=>[deck[j].p,D.articles[deck[j].j].id,v,deck[j].lab[1],deck[j].text])]);return;
+ case 'export':exportPairs();return;
+ case 'run':runLive();return;
+ case 'save':download('gaperon-'+record.run+'.json',JSON.stringify(record,null,2),'application/json');return;
+ }
+ normalize();render();
+ if(key==='pick'||key==='go')$('example').scrollIntoView({block:'start'});
+ if(key==='layer')$('main').scrollIntoView({block:'start'});
+});
+render();
+</script>
+</body>
+</html>
