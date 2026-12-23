@@ -29,7 +29,8 @@ def main(stage:str='final'):
     batch=[(p,stage) for p in points if p['tokens_b'] in selected[stage]
            and not (dest/f"{p['tokens_b']}.json").exists()]
     errors=[]
-    for (p,_),raw in zip(batch,calculate.map(batch,return_exceptions=True)):
+    for i,raw in enumerate(calculate.map(batch,return_exceptions=True)):
+        p=batch[i][0]
         if isinstance(raw,Exception):
             errors.append((p['tokens_b'],str(raw)[:300]))
         else:

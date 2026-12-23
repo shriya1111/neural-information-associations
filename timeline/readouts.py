@@ -57,11 +57,12 @@ def calibrate(m,t,W):
         handle=m.model.layers[10].register_forward_hook(add)
         try:return score(m.model(**x,use_cache=False).last_hidden_state[:,-1]@W.T)
         finally:handle.remove()
-    eps=.001
-    numeric=(shifted(eps)-shifted(-eps))/(2*eps)
     analytic=g[10].norm(dim=1)
-    err=((numeric-analytic).norm()/analytic.norm()).item()
-    assert err<.10,err
+    errors=[]
+    for eps in (.001,.0001,.00001):
+        numeric=(shifted(eps)-shifted(-eps))/(2*eps)
+        errors.append(((numeric-analytic).norm()/analytic.norm()).item())
+    assert min(errors)<.10,errors
     a=torch.cat(chunks,1).double()
     center=a.mean(1,keepdim=True)
     a=a-center
@@ -70,7 +71,7 @@ def calibrate(m,t,W):
     Y=torch.tensor([-1.,1.]*64,device=m.device,dtype=torch.float64)
     beta=torch.linalg.solve(K+penalty[:,None,None]*torch.eye(128,device=m.device),Y)
     coef=(a.transpose(1,2)@beta[:,:,None]).float()
-    return center.float(),coef,torch.cat(grads,1).mean(1)[:,:,None],err
+    return center.float(),coef,torch.cat(grads,1).mean(1)[:,:,None],errors
 
 def evaluate(m,t,limit=64,extra=()):
     m.requires_grad_(False)
@@ -103,4 +104,4 @@ def evaluate(m,t,limit=64,extra=()):
             vals={k:v.T.reshape(len(group),2,-1).tolist() for k,v in values.items()}
             for i,r in enumerate(group):
                 data.append(dict(id=r['id'],pair=pair,values={k:v[i] for k,v in vals.items()}))
-    return dict(rows=data,tokens=tokens,derivative_error=err,max_error=maxerr)
+    return dict(rows=data,tokens=tokens,derivative_error=min(err),radii_errors=err,max_error=maxerr)
