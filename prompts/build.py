@@ -87,6 +87,7 @@ titles={'pilot':'Pilot and French checks','diagnostic':'Pilot follow-up','live':
 groups=defaultdict(list)
 for r in records:groups[r['group']].append(r)
 index=['# Gaperon prompt and response archive',
+       '', '[Milestones 3–6 · 10,240 generated records including replays and controls](../timeline/archive/README.md) · [Calibration](../timeline/calibration.txt) · [Training timeline](../timeline/README.md)',
        '', 'Milestone 2 adds **528 scored prompts** with supplied candidates. [Results](../lens/README.md) · [D001–016](../lens/prompts-1.md) · [D017–032](../lens/prompts-2.md) · [D033–048](../lens/prompts-3.md) · [D049–064](../lens/prompts-4.md)', '', '## Generation studies', '',
        'Each entry below shows exactly what the model received as text, followed by its greedy continuation. Each passage appears under several endings. The four live checks repeat pilot passage 1. No private visitor prompts are included.',
        '[Full JSON Lines archive](all.jsonl) · [Punctuation experiment](../completion/README.md) · [Controls and results](../controls/RESULTS.md) · [Pilot results](../STATUS.md) · [Billing](../costs.csv)',

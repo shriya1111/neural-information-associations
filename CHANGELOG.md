@@ -1,3 +1,6 @@
+## v0.5.0 · 2026-12-23
+Added discovery milestones 3 through 6, 12 checkpoint records, boundary interventions, 10,240 archived generations, uncertainty checks, source attribution, costs, CPU rebuild and a separate NeuronLab viewer. Paused before validation.
+
 ## v0.4.0 · 2026-12-22
 Added milestone 2 protocol, split, all prompts, per-token logit lens measurements, bootstrap intervals, interactive data and CPU verification. Preserved the generation archive. Paused before causal tests.
 

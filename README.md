@@ -1,8 +1,12 @@
 # Neural information associations · Gaperon
 
+**[Milestones 3–6 · Interventions and training](timeline/README.md)** · [Causal swaps and masks](patch/README.md) · [10,240 generated records](timeline/archive/README.md) · [Reproduce v0.5.0](timeline/REPRODUCE.md)
+
+At 499B tokens, a layer 5 state swap moved French outputs from 0 to 35 of 64 on a matched control and from 52 to 9 on the full phrase. Both the first observed behavior and this causal effect fall between 299B and 499B. Exact word-order specificity failed. All 256 confirmation articles remain reserved.
+
 **[Milestone 2 · Logit lens](lens/README.md)** · [Explore NeuronLab](https://shriyae3--neuronlab.us-east.modal.run/gaperon) · [All 528 scored prompts](lens/README.md#every-prompt-and-candidate) · [Reproduce v0.4.0](lens/README.md#reproduction)
 
-The Latin prediction advantage held from block 10 and the whole-sentence French contrast from block 13. The first-token comparison shows an earlier language difference. Review before causal tests.
+The Latin prediction advantage held from block 10 and the whole-sentence French contrast from block 13. The first-token comparison shows an earlier language difference.
 
 **Earlier control study · [Supplying the words](completion/README.md)** — The model finished the interrupted Latin phrase on 1/64 passages. Supplying the missing words yielded French on 64/64. [Browse all 448 continuations](prompts/README.md).
 

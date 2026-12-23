@@ -1,3 +1,11 @@
+# Milestone 6 review · 23 December 2026
+
+[Read the evidence](timeline/README.md) · [Complete archive](timeline/archive/README.md) · [Reproduction and checks](timeline/REPRODUCE.md)
+
+Paired L5 swaps changed generated language by 499B tokens. The 299B comparison did not transfer French. No measured checkpoint passed the strict word-order test. Four boundary neurons reduced a score gap by 37%, with a behavioral interval spanning no reduction. No tested mask halved the score gap. The first repeated functional pass depended on the detector threshold. The four detailed revisions were 1505B, 2009B, 2604B and 2990B. All 256 held articles are unused.
+
+**Paused before milestone 7.** Independently adjudicate ambiguous discovery samples and lock the definition of a successful control before confirmation. An independent early comparison could challenge the timing result if swaps change language before full-prompt behavior appears. The original 12-revision discovery limit is reached. Budget approximately $0.10–0.20 per additional comparable GPU run based on the measured calls, excluding shared hosting. Recorded spending $1.39638893 across the project, including partial failures with reported charges. One failed startup has no separate billing line.
+
 # Milestone 2 review · 22 December 2026
 
 [Discovery results and next decision](lens/README.md) · 528 prompts · $0.02763236 on Modal, $0.20415168 recorded in total. The Latin contrast first cleared the three-block rule at L6–8 and stayed above threshold from L10. The French sentence contrast cleared it at L13–15. Only one trained model was measured. All 256 held-out articles remain unused. Paused before milestone 3.
