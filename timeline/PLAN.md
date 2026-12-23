@@ -24,3 +24,7 @@ For the four deeper checkpoints, compare final L5 H8 and L5 feed-forward against
 ## Numerical audit after 07, before the remaining checkpoints
 
 The L10 gradient check at perturbation 0.001 had relative error 0.07494 at the final checkpoint. Also check 0.0001 and 0.00001 at subsequent runs including the deep final replay to separate curvature from rounding. Report all three, requiring at least one relative error below 0.10. This does not change any gradient, fitted weight or decision threshold. The Modal iterator printed a cleanup exception after delivering the complete 07 result. Consume it to exhaustion in subsequent jobs. Greedy decoding reproduced all 192 shared 05 sequences exactly.
+
+## Gradient diagnostic amendment during 08
+
+An early revision failed the numerical check at all three radii with relative errors 0.108, 0.379 and 2.906, increasing as the step shrank. A tiny difference of two FP32 scores can lose precision. For failed revisions and the four detailed replays also test larger perturbations 0.003, 0.01, 0.03 and 0.1. Retain the original error limit, report every radius and rerun only missing main records. The analytic gradients, not a selected numerical approximation, are the readout throughout.

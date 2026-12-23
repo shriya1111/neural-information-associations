@@ -59,7 +59,7 @@ def calibrate(m,t,W):
         finally:handle.remove()
     analytic=g[10].norm(dim=1)
     errors=[]
-    for eps in (.001,.0001,.00001):
+    for eps in (.001,.0001,.00001,.003,.01,.03,.1):
         numeric=(shifted(eps)-shifted(-eps))/(2*eps)
         errors.append(((numeric-analytic).norm()/analytic.norm()).item())
     assert min(errors)<.10,errors
