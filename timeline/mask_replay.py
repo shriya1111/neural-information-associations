@@ -2,7 +2,17 @@
 import json,time
 from pathlib import Path
 import modal
-from run import image
+image=(modal.Image.debian_slim(python_version='3.12')
+       .pip_install('torch==2.6.0','transformers==4.51.3','tokenizers==0.21.4','numpy==2.2.4')
+       .add_local_file('../lens/discovery.json','/root/discovery.json')
+       .add_local_file('../lens/pairs.txt','/root/pairs.txt')
+       .add_local_file('../lens/lens_data.py','/root/lens_data.py')
+       .add_local_file('../patch/panel.py','/root/panel.py')
+       .add_local_file('../patch/swap.py','/root/swap.py')
+       .add_local_file('calibration.txt','/root/calibration.txt')
+       .add_local_python_source('worker','readouts'))
+
+
 
 app=modal.App('gaperon-mask-replay')
 @app.function(image=image,gpu='A100-40GB',timeout=900,max_containers=1,retries=0)

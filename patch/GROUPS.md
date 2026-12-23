@@ -7,3 +7,5 @@ Primary effect is the full minus wall first-token score gap. Also report sentenc
 ## Exploratory behavioral check after run 06
 
 The top four had the largest reduction among the ranked groups. Use the unchanged final checkpoint with these four mask sizes, the first three matched four-neuron random draws and an unmasked rerun. Generate 24 greedy tokens per full, wall, plain English and ordinary French prompt. Apply each zero mask only at the last prompt token during prefill. Count all labels as in 05, report paired changes and retain the exact generations. This checks the relationship between candidate scores and actual language, without revising the primary endpoint.
+
+The first mask replay app ap-1EzuGv7EslO03cirpBLS9y failed before inference because Modal did not mount run.py for the shared image import. The retry declares the identical image inline. No outcomes were returned by the failed call.
