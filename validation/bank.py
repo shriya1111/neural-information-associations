@@ -4,7 +4,15 @@ from collections import Counter
 import numpy as np
 
 def read(name):
-    with (gzip.open(name,'rt') if str(name).endswith('.gz') else open(name)) as f:return json.load(f)
+    with (gzip.open(name,'rt') if str(name).endswith('.gz') else open(name)) as f:data=json.load(f)
+    if isinstance(data,dict) and data.get("encoding")=="paired-v1":
+        ref={}
+        for row in data['values'].values():
+            for k,vals in row['outputs'].items():
+                for j,v in enumerate(vals):
+                    if len(v)==1:vals[j]=[*ref[k,j],v[0]]
+                    elif v[0] is not None:ref.setdefault((k,j),v[:2])
+    return data
 
 def jobs(b,phase,first=0,draws=0):
     local=read(f'data/{b}.json.gz')['masks']['D']
