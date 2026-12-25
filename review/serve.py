@@ -6,7 +6,8 @@ gpu=(modal.Image.debian_slim(python_version='3.12')
      .pip_install('torch==2.6.0','transformers==4.51.3','tokenizers==0.21.4','numpy==2.2.4'))
 for file in ('../lens/discovery.json','../lens/pairs.txt','../lens/lens_data.py','../patch/panel.py',
              '../patch/swap.py','../timeline/calibration.txt','../timeline/worker.py','../timeline/readouts.py',
-             '../timeline/checkpoints.json','mask_ids.json','gpu_run.py'):
+             '../timeline/checkpoints.json','mask_ids.json','gpu_run.py','sequence_ids.json',
+             '../validation/ablate.py','../validation/testsuite.py','../validation/held.json','../validation/suite.json'):
     gpu=gpu.add_local_file(file,'/root/'+file.split('/')[-1])
 
 @app.function(image=gpu,gpu='A100-40GB',max_containers=1,scaledown_window=5,timeout=200)
@@ -17,11 +18,20 @@ def compute(run_id,spec):
 
 def valid(d):
     if not isinstance(d,dict) or set(d)-{'i','b','mode','text','pair','layer','key'}:return False
-    if type(d.get('i'))!=int or not 0<=d['i']<64:return False
+    if type(d.get('i'))!=int or d['i']<0:return False
     if type(d.get('b'))!=int or d['b'] not in (52,104,195,299,499,700,1002,1505,2009,2604,2705,2990):return False
     txt=d.get('text','')
     if not isinstance(txt,str) or len(txt)>240 or '<|' in txt or (txt and not txt.strip()):return False
     mode=d.get('mode')
+    if mode in ('confirm','sequence'):
+        if set(d)!={'i','b','mode','key'}:return False
+        if mode=='confirm':
+            return (d['key']=='clean' and d['i']<256) or (d['key']=='5.res' and d['i']<64)
+        import json
+        from pathlib import Path
+        masks=json.loads(Path(__file__).with_name('sequence_ids.json').read_text())
+        return d['i']<224 and isinstance(d['key'],str) and d['key'] in masks.get(str(d['b']),{})
+    if d['i']>=64:return False
     if mode=='read':return type(d.get('layer'))==int and 0<=d['layer']<16 and d.get('pair','wall')=='wall'
     if mode=='mask':
         return d['b']==2990 and d.get('pair','wall')=='wall' and d.get('key') in ('top-1','top-4','top-16','top-64','4200-4','4201-4','4202-4')
@@ -30,7 +40,7 @@ def valid(d):
         return d['b'] in (1505,2009,2604,2990) and d.get('pair')=='wall' and d.get('key') in ('5.res','5.mlp','5.h8','12.mlp')
     return mode=='training'
 
-@app.function(image=modal.Image.debian_slim(python_version='3.12').pip_install('fastapi[standard]==0.115.12'),
+@app.function(image=modal.Image.debian_slim(python_version='3.12').pip_install('fastapi[standard]==0.115.12').add_local_file('sequence_ids.json','/root/sequence_ids.json'),
               secrets=[modal.Secret.from_name('neuronlab-access')],max_containers=1,timeout=240,scaledown_window=5)
 @modal.asgi_app(label='gaperon-verify')
 def web():

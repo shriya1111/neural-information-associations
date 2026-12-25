@@ -20,7 +20,9 @@ def main(modes:str='swap'):
     import json
     from pathlib import Path
     for mode in modes.split(','):
-        spec={'swap':dict(mode='swap',b=499,i=0,pair='wall',key='5.res'),
+        spec={'confirm':dict(mode='confirm',b=499,i=10,key='5.res'),
+              'sequence':dict(mode='sequence',b=2990,i=0,key='top-4'),
+              'swap':dict(mode='swap',b=499,i=0,pair='wall',key='5.res'),
               'read':dict(mode='read',b=2990,i=0,layer=5),
               'mask':dict(mode='mask',b=2990,i=0,key='top-4'),
               'training':dict(mode='training',b=499,i=0,text='Lanterns lit the path to the harbor. The keeper checked the clock twice before opening the blue gate.')}[mode]

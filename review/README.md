@@ -64,3 +64,7 @@ Optional paid test from a disposable checkout only. This writes new test JSON fi
 modal run smoke.py --modes swap,training,mask,read
 python check.py
 ```
+
+## Confirmation and full-sequence replay
+
+The [validation viewer](https://shriyae3--neuronlab.us-east.modal.run/validation.html) adds two authenticated modes. In confirm, clean accepts the 256 H articles and generates the five endings. The layer 5 state swap is restricted to H001–064. In sequence, only the saved 224 F articles, four selected checkpoints, full and wall prompts and masks in [sequence_ids.json](sequence_ids.json) are available. The latter masks apply at every position. This differs from the earlier final-token-only mask test. The server accepts only article index, checkpoint, mode and the permitted key for these modes. It reconstructs the inputs from the archived records. The original daily limit and credential apply across modes. Both UIs show the requested scope before a paid call. Rebuild the sequence dictionary from validation/expose.py before redeployment.

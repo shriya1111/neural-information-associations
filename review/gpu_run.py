@@ -50,7 +50,14 @@ def read(m,t,prompts,layer):
 def run(run_id,spec):
     start=time.monotonic()
     point=next(p for p in json.load(open('checkpoints.json')) if p['tokens_b']==spec['b'])
-    source=json.load(open('discovery.json'))[spec['i']]
+    mode=spec['mode']
+    if mode=='confirm':
+        source=json.load(open('held.json'))[spec['i']]
+    elif mode=='sequence':
+        suite=json.load(open('suite.json'))
+        source=dict(id=suite['full'][spec['i']][0],context=suite['plain'][spec['i']][1])
+    else:
+        source=json.load(open('discovery.json'))[spec['i']]
     context=spec.get('text') or source['context']
     receipt=dict(run=run_id,call=modal.current_function_call_id(),gpu_input=modal.current_input_id(),
                  timestamp=datetime.now(timezone.utc).isoformat(),gpu=torch.cuda.get_device_name(),
@@ -62,9 +69,8 @@ def run(run_id,spec):
     m,t,sha=load(point)
     receipt.update(tokenizer=sha,setup_s=time.monotonic()-start)
     yield dict(stage='loaded',seconds=receipt['setup_s'])
-    mode=spec['mode']
     names=['full',spec.get('pair','wall')]
-    if mode=='training':names=['full','wall','edit','swap','plain']
+    if mode=='training' or (mode=='confirm' and spec['key']=='clean'):names=['full','wall','edit','swap','plain']
     texts=[context+ENDS[k] for k in names]
     if mode in ('swap','read') and len(t.encode(texts[0]))!=len(t.encode(texts[1])):
         raise ValueError('Token alignment changed')
@@ -78,12 +84,19 @@ def run(run_id,spec):
         receipt.update(greedy=True,max_new_tokens=24)
         rows=generate(m,t,clean())
         receipt.update(clean=rows)
-        if mode in ('swap','mask'):
+        if mode in ('swap','mask','sequence') or (mode=='confirm' and spec['key']=='5.res'):
             yield dict(stage='baseline',rows=rows)
             key=spec['key']
             receipt.update(key=key)
-            if mode=='swap':
+            if mode in ('swap','confirm'):
                 changed=generate(m,t,clean(),key)
+            elif mode=='sequence':
+                from ablate import masked
+                neurons=json.load(open('sequence_ids.json'))[str(spec['b'])][key]
+                with masked(m,neurons) as counts:
+                    changed=generate(m,t,clean())
+                assert all(x==24 for x in counts.values())
+                receipt.update(neurons=neurons,scope='all tokens')
             else:
                 neurons=json.load(open('mask_ids.json'))[key]
                 with mask_boundary(m,neurons):
