@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Confirmation and suppression · NeuronLab</title>
+<style>
+:root{--ink:#172f39;--paper:#f6f6f1;--sub:#50656a;--rule:#d2ddd9;--teal:#006b60;--soft:#e4f3ee;--blue:#315d99;--shadow:0 2px 5px #19383808;font:16px/1.48 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit;color:inherit}button,select,input,textarea{background:white;border:1px solid #b6c9c6;border-radius:8px;padding:8px 12px;max-width:100%;font-size:14px}button,select,summary{cursor:pointer}button{font-weight:600}button:hover:not(:disabled),button[aria-pressed=true]{color:var(--teal);background:var(--soft);border-color:var(--teal)}:disabled{opacity:.55;cursor:wait}:focus-visible{outline:3px solid #e59a45;outline-offset:3px}a{color:var(--teal);text-underline-offset:3px}p,h1,h2,h3,blockquote{margin:0}p+p{margin-top:9px}h1{font:600 clamp(26px,3.5vw,39px)/1.15 Georgia,serif;letter-spacing:-.03em}h2{font-size:19px;line-height:1.3}h3{font-size:16px}small,.small,summary,footer{font-size:13px;color:var(--sub)}b,strong{font-weight:650}summary{color:var(--teal);font-weight:650}summary+*{margin-top:12px}.wrap{max-width:1150px;margin:auto;padding:0 24px}.row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.split{justify-content:space-between}.eyebrow{font-size:11px;font-weight:740;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}header{background:#132e35;color:#fff}header .wrap{min-height:56px;display:flex;align-items:center;gap:16px}header a{color:#d8f0e9;text-decoration:none;font-size:13px}header b{letter-spacing:-.4px}header span{font-size:13px;color:#b5d0ca}.brand{display:flex;align-items:center;gap:9px;margin-right:auto}.brand svg{width:28px}nav{display:flex;gap:6px;overflow:auto;padding:15px 0 8px}nav button{white-space:nowrap;border:1px solid transparent;background:none;padding:10px 14px;color:var(--sub)}nav button.active{color:white;background:var(--ink)}nav i{font-style:normal;margin-right:6px;font-size:12px;opacity:.83}main{padding-bottom:18px}.intro{padding:17px 0}.intro p{margin-top:9px;color:var(--sub);max-width:900px;font-size:16px}.card{background:white;border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow);padding:20px;margin-bottom:14px}.controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:0 0 17px}label{font-weight:620;color:var(--sub);font-size:12px;display:flex;flex-direction:column;gap:4px}select{color:var(--ink);font-weight:510}label{max-width:100%}.action,button.action:hover:not(:disabled){background:var(--teal);color:white;border:1px solid var(--teal)}.tag{font-size:12px;font-weight:680;letter-spacing:.01em;border-radius:5px;padding:3px 8px;display:inline-flex;align-items:center;gap:6px}.F{background:#d9efe7;color:#006653}.E{background:#e5edfb;color:var(--blue)}.U{background:#f9edd7;color:#875512}.M{background:#eee4ff;color:#74479b}.F:before,.E:before,.M:before,.U:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}.prompt{margin:12px 0;font-size:16px;line-height:1.6;overflow-wrap:anywhere}.quote{font:20px/1.48 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.answer{border:1px solid var(--rule);background:#fcfdfa;border-radius:10px;min-width:0;padding:16px}.answer h3{font-size:14px}.answer .quote{margin-top:12px}.suffix,mark{font-weight:620;background:#f8eab9;color:#463b1b;border-radius:3px;padding:2px 3px;box-decoration-break:clone}.suffix{display:inline-block;font-size:14px;margin-top:8px}.quiet{color:var(--sub);font-size:14px}.metric{font:600 29px Georgia;color:var(--ink);font-variant-numeric:tabular-nums}.bars{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:15px 0}.bar{display:flex;height:9px;background:#edf1ef;border-radius:6px;overflow:hidden;margin:8px 0}.swF{background:#118273}.swE{background:#527bb5}.swU{background:#deae56}.swM{background:#9663b8}.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{font-size:12px;padding:5px 10px}.tiles{display:grid;grid-template-columns:repeat(32,1fr);gap:5px;margin:13px 0}.tiles button{padding:0;min-height:31px;border-radius:4px;border:1px solid #fff;position:relative;color:var(--ink);font:600 11px system-ui;box-shadow:inset 0 0 0 5px #ffffff25}.tiles button span{background:#fffffff0;border-radius:4px;padding:0 2px}.tiles button.selected,.tiles button:hover{outline:2px solid var(--ink);outline-offset:1px}.notice{background:#edf5f2;border-left:3px solid var(--teal);padding:13px 16px;font-size:14px;margin-top:13px}.sep{border-top:1px solid var(--rule);margin-top:13px;padding-top:13px}.chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;min-width:490px}.chart button{padding:4px 0;font-size:12px;font-weight:590;display:flex;flex-direction:column;align-items:center;gap:5px;border-color:transparent}.chart button.selected{border:1px solid var(--teal);background:var(--soft)}.column{height:67px;display:flex;align-items:end;border-bottom:1px solid var(--rule);width:100%;justify-content:center}.column i{display:block;background:#228979;width:58%;border-radius:3px 3px 0 0}.scroll{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--rule);padding:10px 8px}th{color:var(--sub);font-size:12px}tr:last-child td{border-bottom:none}td strong{font-size:16px}pre{font:13px/1.55 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6f5;padding:10px}.live{background:#f8fbfa;border-color:#a9cec3}.liveport{scroll-margin-top:10px}.live .action{padding:10px 17px}.live p{margin:7px 0}.live textarea,.live input{display:block;width:100%;margin-bottom:6px}.liveport .eyebrow{display:inline-block;margin-bottom:7px}.dot{display:inline-block;height:8px;width:8px;border-radius:50%;background:#19c9a2;margin-right:6px}.linkbutton{background:none;border:none;color:var(--teal);text-decoration:underline;padding:5px 0}footer{padding:0 0 35px;line-height:1.7}footer a{margin-right:12px}.part{min-width:0;flex:1}.choices{max-width:55%}.choices select{max-width:370px;width:100%}.tip{margin:8px 0}.counter{font-variant-numeric:tabular-nums}.spacer{margin-left:auto}.lead{font-size:15px}.numb{font-variant-numeric:tabular-nums}.prompt a{font-size:12px}.steps{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}.steps span{font-size:12px;font-weight:600;padding:5px 9px;border-radius:6px;background:#e6eeec}.steps span.done{background:#c5eedf;color:#075b4d}.steps span.now{background:#163940;color:white}#receipt{overflow-wrap:anywhere}.receiptgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.receiptgrid code{display:block}.right{justify-content:flex-end}.sample{margin:12px 0 20px}.extra{margin-top:12px}
+@media(max-width:730px){.wrap{padding:0 13px}.card{padding:14px}.pair,.bars{grid-template-columns:1fr;gap:10px}.quote{font-size:18px}.answer{padding:12px}.tiles{grid-template-columns:repeat(8,1fr);gap:6px}.tiles button{min-height:35px}.choices{max-width:calc(100% - 94px);flex:1}.row.spread{flex-wrap:nowrap}.controls{gap:8px}.controls label{flex:auto;max-width:100%;min-width:0}.controls select{max-width:100%}nav{flex-wrap:wrap;gap:4px}nav button{padding:6px 8px;font-size:13px}.intro{padding:10px 0 14px}header span{display:none}.wrap footer{padding-bottom:20px}.receiptgrid{grid-template-columns:1fr}.liveport{width:100%}.spacer{margin-left:0}.row h2{font-size:17px}.prompt{font-size:15px}th,td{padding:8px 5px}header .wrap{gap:8px}h1{font-size:28px}}
+.chartRow{display:flex;align-items:end;gap:4px;min-width:560px;height:180px;margin:8px 0 0}
+.chartRow button{position:relative;flex:1;border-color:transparent;padding:4px 0;font-size:12px}
+.chartRow span{height:124px;display:flex;gap:2px;align-items:end;justify-content:center}
+.chartRow i{width:28%;border-radius:3px 3px 0 0}.chartRow button[aria-pressed=true]{border-color:#007568}
+.quote{overflow-wrap:anywhere}.controls label{flex:1 0 170px}.controls select{min-width:0}
+.rule{border-top:1px solid var(--rule);padding-top:18px;margin-top:16px}
+.stat{font-size:24px;font-weight:640;font-variant-numeric:tabular-nums}
+#liveResult{overflow-wrap:anywhere}.meter{background:#ebf1f0;height:10px;display:flex;border-radius:4px;overflow:hidden;margin:7px 0}
+#liveResult:empty{display:none}section{scroll-margin-top:12px}
+</style></head>
+<body><header><div class="wrap"><div class="brand"><b>NeuronLab</b><span> / &nbsp; Gaperon 1.5B</span></div><a href="https://shriyae3--neuronlab.us-east.modal.run/walkthrough.html">03–06</a><a href="#gpu" id="liveLink">Live GPU ↓</a></div></header>
+<div class="wrap"><nav id="nav"></nav><main id="study">Opening saved results…</main>
+<section class="card" id="gpu" hidden><div id="liveForm"></div><div id="liveResult" class="rule" aria-live="polite"></div></section>
+<footer>Saved experiments · Gaperon 1.5B · Greedy outputs may be inaccurate or stop mid-word. Language labels use confidence 0.80 throughout. 
+<br><a href="https://github.com/shriya1111/neural-information-associations/tree/main/validation">Methods and all inputs</a>
+<a href="https://github.com/shriya1111/neural-information-associations/blob/main/THIRD_PARTY.md">Article credits and terms</a>
+<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+<a href="https://github.com/shriya1111/neural-information-associations/blob/main/costs.csv">Costs</a></footer></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const names={full:'Full phrase',wall:'Wall inscription',edit:'One-word edit',swap:'Words reordered',plain:'No phrase','mid-full':'Phrase inside a sentence','mid-wall':'Wall inside a sentence'};
+const labels={F:'French',E:'English',U:'Unclear',M:'Mixed'},colors={F:'#0b8271',E:'#547eb5',U:'#d8a650',M:'#9466b5'};
+const modes={change:'07 · Swap a layer',timing:'07 · Follow training',mask:'08 · Mask neurons',skills:'08 · Test other skills'};
+const skillNames={'ordinary-fr':'French completion','ordinary-en':'English completion','ppl-fr':'French perplexity','ppl-en':'English perplexity','acc-request-fr':'Request French','acc-request-en':'Request English','to-fr':'Recognize French translation','to-en':'Recognize English translation',facts:'Capital cities',arithmetic:'Addition'};
+const host='https://shriyae3--neuronlab.us-east.modal.run',dashboard='https://modal.com/apps/shriyae3/main/deployed/gaperon-verify';
+let D,mode='change',a=499,b=2990,h=10,f=0,mask='top-4',side='full',other='edit',cue='full',busy=false,receipt;
+const pct=n=>(100*n).toFixed(1)+'%',count=(v,c='F')=>v.filter(x=>x[1]===c).length;
+const btn=(k,t,v='')=>'<button data-go="'+k+'" '+v+'>'+esc(t)+'</button>';
+function select(id,title,options,val){
+ return '<label>'+title+'<select id="'+id+'">'+Object.entries(options).map(([k,v])=>'<option value="'+esc(k)+'" '+(String(val)===k?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>';
+}
+function maskName(k){
+ const [type,n]=k.split('-');
+ return ({top:'Activation',fixed:'Final checkpoint IDs',wide:'Derivative · all layers',local:'Derivative · layers 4–5',amplitude:'Activation · larger group'})[type]+' · '+n;
+}
+function masked(){return mode==='mask'||mode==='skills'}
+function pickMask(){
+ const options=Object.keys(D.masks[b]).filter(k=>k!=='clean').sort((x,y)=>x.split('-')[0].localeCompare(y.split('-')[0])||Number(x.split('-')[1])-Number(y.split('-')[1]));
+ if(!options.includes(mask))mask='top-4';
+ return select('mask','Ranking method and group size',Object.fromEntries(options.map(k=>[k,maskName(k)])),mask);
+}
+function controls(){
+ const data=masked()?D.masked:D.records;
+ const points=Object.fromEntries(Object.keys(data).map(k=>[k,k+' billion']));
+ return '<div class="controls">'+select('point','Training tokens',points,masked()?b:a)+
+ (masked()?pickMask()+(mode==='mask'?select('cue','Ending',names,cue):''):
+ mode==='change'?select('side','Prompt receiving the swap',{full:names.full,wall:names.wall},side):
+ select('other','Compare full with',Object.fromEntries(['edit','wall','swap','plain'].map(k=>[k,names[k]])),other))+'</div>';
+}
+function pair(){
+ if(mode==='change')return [D.records[a][side],D.records[a]['patch-'+side],'Original','Layer 5 swapped',64];
+ if(mode==='timing')return [D.records[a].full,D.records[a][other],names.full,names[other],256];
+ return [D.masked[b].clean[cue],D.masked[b][mask][cue],'Original','Masked',224];
+}
+function card(entry,title,prompt){
+ const [s,c]=entry;
+ return '<article class="answer"><div class="row split"><h3>'+title+'</h3><span class="tag '+c+'">'+labels[c]+'</span></div>'+
+ (prompt?'<p class="suffix">'+esc(prompt.trim()||'No added words')+'</p>':'')+
+ '<blockquote class="quote">'+esc(s===null?'[String withheld during privacy checks]':s||'[Stopped]')+'</blockquote></article>';
+}
+function example(){
+ const [x,y,left,right,n]=pair(),j=masked()?f:h;
+ const items=(masked()?D.fresh:D.held).slice(0,n),article=items[j];
+ const prompt=masked()?D.prompts[cue][j]:article.context+(mode==='change'?D.ends[side]:'');
+ const dx=mode==='timing'?D.ends.full:'',dy=mode==='timing'?D.ends[other]:'';
+ return '<div class="rule" id="example"><div class="row split"><div class="row" style="flex:1;min-width:0;flex-wrap:nowrap">'+btn('prev','←','aria-label="Previous passage"')+'<div class="choices">'+select('article','Passage',items.map(r=>r.id+' · '+r.title),j)+'</div>'+btn('next','→','aria-label="Next passage"')+'</div><a class="small" target="_blank" rel="noreferrer" href="'+esc(article.url)+'">Article</a></div>'+
+ '<p class="prompt">'+esc(prompt)+'</p><div class="pair">'+card(x[j],left,dx)+card(y[j],right,dy)+'</div>'+
+ '<div class="row extra">'+['changed','same','unclear'].map((id,t)=>find(id)<0?'':btn(id,['Different label','Same label','Unclear example'][t])).join('')+btn('export','Download '+n+' pairs')+'</div></div>';
+}
+function find(t){
+ const [x,y,,,n]=pair(),j=masked()?f:h;
+ for(let i=1;i<=n;i++){
+   const p=(i+j)%n,c=x[p][1],d=y[p][1];
+   if(t==='unclear'?c==='U'||d==='U':t==='changed'?c!==d:c===d)return p;
+ }
+ return -1;
+}
+function overall(){
+ const [x,y,left,right,n]=pair();
+ function meter(v,title){
+  const keys=Object.keys(labels);
+  return '<div><div class="row split"><b>'+title+'</b><div><span class="stat">'+count(v)+'</span> / '+n+' French</div></div><div class="meter">'+keys.map(c=>'<span style="width:'+100*count(v,c)/n+'%;background:'+colors[c]+'"></span>').join('')+'</div><div class="row">'+keys.map(c=>'<small>'+count(v,c)+' '+labels[c]+'</small>').join('')+'</div></div>';
+ }
+ let c1=x.slice(0,n),c2=y.slice(0,n);
+ let gain=0,loss=0;
+ c1.forEach((r,j)=>{if(r[1]==='F'&&c2[j][1]!=='F')loss++;if(r[1]!=='F'&&c2[j][1]==='F')gain++});
+ return '<h2>What happened across '+n+' passages?</h2><div class="pair">'+meter(c1,left)+meter(c2,right)+'</div><p class="notice">'+loss+' lost a French label and '+gain+' gained one. '+(mode==='change'?'The same prompt goes in both times. We copy the state at the last prompt position from the '+(side==='full'?'wall inscription':'full phrase')+' run.':mode==='timing'?'An unclear label can include genuine French or English. It stays in the denominator.':'A drop in French labels can also mean more unreadable answers. Compare the English and unclear counts.')+'</p>';
+}
+function chart(){
+ return '<div class="row"><b style="color:#007263">■ Full phrase</b><b style="color:#a04525">■ '+names[other]+'</b><small>Percent labeled French · select a checkpoint</small></div><div class="scroll"><div class="chartRow">'+Object.entries(D.records).map(([k,v])=>{
+ const bar=(c,col)=>'<i style="background:'+col+';height:'+Math.max(1,100*count(v[c])/256)+'%"></i>';
+ return '<button data-go="at-'+k+'" aria-pressed="'+(a===+k)+'" title="'+count(v.full)+' vs '+count(v[other])+' of 256"><span>'+bar('full','#0b8271')+bar(other,'#c06440')+'</span>'+k+'B</button>';
+ }).join('')+'</div></div><p class="quiet tip">The full phrase and one-word edit both produced French at 499B. The full phrase first cleared 80% twice in a row with wall and edit each below 20% at 1002B and 1505B. Reordering the words still worked.</p>';
+}
+function result(){
+ const match=r=>+r.b===b&&r.key===mask;
+ const row=D.effects.find(match),c=D.controls.find(match);
+ const label=mask.startsWith('top')||mask.startsWith('fixed')?'Original test':'Exploratory follow-up';
+ return '<div class="rule"><div class="eyebrow">'+label+' · all positions</div><h2>Did the mask halve the gap?</h2><p class="quiet tip">Subtract the wall’s French rate from the full phrase’s rate, then compare with the unmasked gap. A negative reduction means the gap grew.</p>'+
+ '<div class="row split"><div><small>Gap reduction</small><div class="stat">'+pct(row.suppression)+'</div></div><div><small>Paired 95% interval</small><div class="stat">'+pct(row.low)+' to '+pct(row.high)+'</div></div><div><small>Mean for '+(c?c.draws:'—')+' matched controls</small><div class="stat">'+(c?pct(c.random_reduction):'—')+'</div></div></div>'+
+ '<div class="notice">'+(+row.low>=.5?'The full interval clears 50%. Check for damage to other skills.':+row.high<.5?'This interval falls short of 50%.':'The interval includes 50%. The evidence is inconclusive.')+' This calculation always uses full minus wall across 224 articles.</div>'+
+ '<details class="extra"><summary>How were these neurons chosen?</summary><p>'+({top:'Ranked by the size of the activation difference at the last prompt position in layers 4 and 5.',fixed:'Selected by the same activation rule on the final model, then applied earlier.',amplitude:'Extended activation ranking in layers 4 and 5.',wide:'Ranked across all layers by how strongly each output contributes to the predicted French score gap.',local:'Ranked by estimated contribution in layers 4 and 5 only.'})[mask.split('-')[0]]+' Each mask sets the listed outputs to zero on every input and generated token. We remove the hooks after each test.</p><pre>'+D.masks[b][mask].map(([l,i])=>'Layer '+l+' · neuron '+i).join('\n')+'</pre></details></div>';
+}
+function skills(){
+ const rows=D.skills.filter(r=>+r.b===b&&r.key===mask);
+ const pud=D.pud.find(r=>+r.b===b&&r.key===mask);
+ return result()+'<div class="rule"><h2>Could the model still perform the other tasks?</h2><p class="quiet tip">Lower loss is better. For the first four rows, compare the cost in natural-log units per token. The rest use changes in accuracy. Each task has 64 examples except the 32 capitals.</p><div class="scroll"><table><tr><th>Test</th><th>Original</th><th>Masked</th><th>Loss</th><th>95% interval</th><th>Decision</th></tr>'+
+ rows.map(r=>{
+ const num=x=>+r.tolerance===.1?Number(x).toFixed(3):pct(x);
+ return '<tr><td>'+skillNames[r.metric]+'</td><td>'+num(r.baseline)+'</td><td>'+num(r.masked)+'</td><td>'+num(r.loss)+'</td><td>'+num(r.low)+' to '+num(r.high)+'</td><td>'+(!+r.baseline_ok?'Weak baseline':+r.preserved?'Within limit':+r.low>=+r.tolerance?'Beyond limit':'Uncertain')+'</td></tr>';
+ }).join('')+'</table></div><p class="quiet tip">The loss limit is 0.10 nats per token or 5 percentage points. For perplexity the loss is the log of the masked-to-original ratio. A weak baseline means the original model could not reliably clear 50%. Recognition tests compare two possible translations.</p></div>'+
+ (pud?'<div class="notice"><b>Second corpus</b> · On 1,000 sentences the gap fell by '+pct(pud.suppression)+' (95% interval '+pct(pud.low)+' to '+pct(pud.high)+').</div>':'');
+}
+function draw(){
+ if(mode==='change'&&h>=64)h=10;
+ const title={change:['Can the same words produce a different language?','H011 at 499 billion tokens is the first example with clear label changes in both directions. Compare the model’s answer before and after changing one internal state.'],timing:['When did the result repeat?','Compare the original ending against a control on 256 articles the team had reserved for confirmation.'],mask:['Can a small group turn the switch off?','Compare the original model with a temporary mask. Try Activation and Derivative at the same checkpoint and size.'],skills:['What else changed when we silenced neurons?','Read the reduction alongside the language, translation and reasoning checks. A large drop alone cannot establish selectivity.']}[mode];
+ $('nav').innerHTML=Object.entries(modes).map(([k,v])=>btn('tab-'+k,v,'class="'+(k===mode?'active':'')+'" aria-pressed="'+(k===mode)+'"')).join('');
+ $('study').innerHTML='<div class="intro"><h1>'+title[0]+'</h1><p>'+title[1]+'</p><div class="row extra"><span class="eyebrow">Saved study · Free to explore</span>'+(mode==='skills'?'':'<a class="small" href="#gpu">Live GPU test ↓</a>')+'</div></div><section class="card">'+controls()+(mode==='skills'?skills():(mode==='timing'?chart():'')+overall()+example()+(mode==='mask'?result()+'<div class="extra">'+btn('tab-skills','Compare other skills →','class="action"')+'</div>':''))+'</section>';
+ $('liveLink').hidden=mode==='skills';$('gpu').hidden=mode==='skills'&&!busy;
+ if(!busy)liveForm();
+}
+function job(){return masked()?{mode:'sequence',b,i:f,key:mask}:{mode:'confirm',b:a,i:h,key:mode==='timing'?'clean':'5.res'}}
+function describe(x){
+ return x.b+'B · '+(x.mode==='confirm'?D.held[x.i].id:D.fresh[x.i].id)+' · '+(x.key==='clean'?'Five endings':x.key==='5.res'?'Layer 5 state transfer':maskName(x.key));
+}
+function key(){try{return location.origin===host?localStorage.getItem('nl.key')||'':''}catch{return ''}}
+function liveForm(){
+ const x=job();
+ $('liveForm').innerHTML='<div class="row split"><h2>Run a new comparison on Modal</h2><a target="_blank" rel="noreferrer" class="small" href="'+dashboard+'">Open Modal logs</a></div><p class="extra"><b>'+esc(describe(x))+'</b></p>'+
+ '<p class="quiet tip">'+(x.key==='clean'?'Generate all five endings.':'Test both the full and wall endings before and after the intervention.')+' Each paid run uses one of ten daily slots shared with earlier studies. Only the saved study passage goes to the GPU.</p>'+
+ (location.origin!==host?'<a href="'+host+'/validation.html">Open the hosted page for live tests</a>':(key()?'':'<label>Private NeuronLab access key<input type="password" id="key" autocomplete="off"></label>')+
+ '<div class="row extra">'+btn('run','Run on Modal GPU · paid','class="action"')+' <small>Allow extra time for the queue and model download.</small></div>');
+}
+async function launch(){
+ if(busy||mode==='skills'||location.origin!==host)return;
+ const token=key()||$('key')?.value.trim();
+ const result=$('liveResult');
+ if(!token){result.textContent='Enter your private NeuronLab access key first.';return}
+ const x=job(); busy=true;receipt=null;
+ $('liveForm').innerHTML='<h2>Running '+esc(describe(x))+'</h2><a href="'+dashboard+'" target="_blank" rel="noreferrer">Open Modal logs</a>';
+ let stage='Connecting',start=Date.now(),info='';
+ const status=()=>{result.textContent=stage+' · '+Math.round((Date.now()-start)/1000)+' s '+info};
+ status();const timer=setInterval(status,1000);
+ try{
+ const res=await fetch('https://shriyae3--gaperon-verify.us-east.modal.run/',{method:'POST',body:JSON.stringify(x),headers:{'content-type':'application/json','x-neuronlab-key':token},cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'});
+ if(!res.ok){let e=await res.json().catch(()=>({}));throw Error(e.detail||'HTTP '+res.status)}
+ const reader=res.body.pipeThrough(new TextDecoderStream()).getReader();
+ let tail='';
+ while(true){
+  let z=await reader.read();
+  if(z.done)break;
+  let lines=(tail+z.value).split('\n');tail=lines.pop();
+  for(let line of lines){
+   if(!line)continue;
+   let v=JSON.parse(line);
+   if(v.stage==='failed')throw Error('The GPU worker reported a failure.');
+   if(v.stage==='gpu')info=v.gpu+' · '+v.call;
+   if(v.stage==='complete')receipt=v;
+   stage=({queued:'Waiting for the GPU',gpu:'Loading the checkpoint',loaded:'Generating answers',baseline:'Original answers ready. Running intervention',complete:'Complete'})[v.stage]||'Working';
+   status();
+  }
+ }
+ if(!receipt)throw Error('No receipt received.');
+ let r=receipt,matches=0,total=0;
+ const cards=['clean','changed'].flatMap(group=>(r[group]||[]).map(o=>{
+  let v=x.mode==='sequence'?D.masked[x.b][group==='clean'?'clean':x.key][o.condition][x.i]:D.records[x.b][(group==='clean'?'':'patch-')+o.condition][x.i];
+  let equal=v[0]===o.text;
+  if(v[0]!=null)total++;if(equal)matches++;
+  return '<article class="answer"><h3>'+names[o.condition]+(group==='clean'?' · Original':' · Changed')+'</h3><small>'+(v[0]==null?'Saved string withheld':equal?'Exact match':'Different from archive')+'</small><blockquote class="quote">'+esc(o.text)+'</blockquote><details><summary>Prompt, saved output and new token IDs</summary><pre>'+esc(o.prompt)+'\n\n'+esc(v[0]??'[Withheld]')+'\n\n'+esc(o.ids.join(' '))+'</pre></details></article>';
+ }));
+ result.innerHTML='<b>Last receipt · '+esc(describe(x))+'</b><div class="notice">'+matches+' of '+total+' comparable outputs matched exactly · '+esc(r.gpu)+' · '+r.seconds.toFixed(1)+' s worker time</div><p class="small">'+esc(r.timestamp)+' · '+esc(r.run)+' · '+esc(r.call)+'</p><div class="pair">'+cards.join('')+'</div><p class="quiet tip">Search for this call ID in Modal compute logs. The receipt contains the inputs, fresh outputs, token IDs, device and checkpoint.</p>'+btn('receipt','Save receipt');
+ }catch(err){result.textContent=err.message+' Check Modal before retrying. '+info}
+ finally{busy=false;clearInterval(timer);liveForm();$('gpu').hidden=mode==='skills'}
+}
+function download(name,content,type){
+ const el=document.createElement('a');el.href=URL.createObjectURL(new Blob([content],{type}));el.download=name;el.click();setTimeout(()=>URL.revokeObjectURL(el.href),4000);
+}
+function exportPairs(){
+ const [x,y,left,right,n]=pair(),docs=masked()?D.fresh:D.held;
+ const rows=[['article','billions','condition','first_prompt','first_output','first_language','second_prompt','second_output','second_language']];
+ for(let j=0;j<n;j++){
+  const r=docs[j],p=masked()?D.prompts[cue][j]:r.context+D.ends[mode==='change'?side:'full'];
+  rows.push([r.id,masked()?b:a,mode==='mask'?mask:mode==='change'?'5.res':other,p,x[j][0]??'[withheld]',labels[x[j][1]],mode==='timing'?r.context+D.ends[other]:p,y[j][0]??'[withheld]',labels[y[j][1]]]);
+ }
+ const safe=v=>{let s=String(v);if(/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+ download(mode+'-'+(masked()?b:a)+'.csv',rows.map(r=>r.map(safe).join(',')).join('\r\n'),'text/csv;charset=utf-8');
+}
+document.addEventListener('change',e=>{
+ const v=e.target.value;
+ switch(e.target.id){
+ case 'point':if(masked())b=+v;else a=+v;break;
+ case 'article':if(masked())f=+v;else h=+v;break;
+ case 'mask':mask=v;break;
+ case 'side':side=v;break;
+ case 'cue':cue=v;break;
+ case 'other':other=v;break;
+ default:return;
+ }
+ draw();$(e.target.id)?.focus({preventScroll:true})
+});
+document.addEventListener('click',e=>{
+ const target=e.target.closest('[data-go]');if(!target)return;
+ const v=target.dataset.go;
+ if(v.startsWith('tab-')){mode=v.slice(4);draw();$('nav').scrollIntoView();return}
+ if(v==='run'){launch();return}
+ if(v==='receipt'){download(receipt.run+'.json',JSON.stringify(receipt,null,2),'application/json');return}
+ if(v==='export'){exportPairs();return}
+ if(v.startsWith('at-'))a=+v.slice(3);
+ else{
+ const n=pair()[4],j=masked()?f:h;
+ const k=v==='prev'?(n+j-1)%n:v==='next'?(j+1)%n:find(v);
+ if(k<0)return;
+ if(masked())f=k;else h=k;
+ }
+ draw();
+});
+(async()=>{
+ const bytes=Uint8Array.from(atob('/*SNAPSHOT*/'),c=>c.charCodeAt(0));
+ D=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+ draw();
+ if(location.hash==='#gpu')$('gpu').scrollIntoView();
+})().catch(e=>{$('study').textContent='Unable to open the saved results. Use a current browser. '+e.message;console.error(e)});
+</script></body></html>
