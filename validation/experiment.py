@@ -1,8 +1,13 @@
 """Paid Modal runs. Never run an unbounded grid."""
 from pathlib import Path
 import json, gzip, modal
-from run import image
-from bank import jobs,read
+image=(modal.Image.debian_slim(python_version='3.12')
+       .pip_install('torch==2.6.0','transformers==4.51.3','tokenizers==0.21.4','numpy==2.2.4'))
+for file in ['../lens/discovery.json','../lens/pairs.txt','../lens/lens_data.py','../patch/panel.py',
+             '../patch/swap.py','../patch/groups.py','../timeline/calibration.txt','../timeline/worker.py',
+             '../timeline/readouts.py','held.json','validate.py']:
+    image=image.add_local_file(file,'/root/'+Path(file).name)
+
 
 for file in ('ablate.py','testsuite.py','suite.json'):
     image=image.add_local_file(file,'/root/'+file)
@@ -14,6 +19,7 @@ def measure(task):
 
 @app.local_entrypoint()
 def main(phase:str,checkpoints:str,first:int=0,draws:int=0,chunk:int=4):
+    from bank import jobs,read
     assert phase in ('discovery','ranked','random') and 1<=chunk<=10
     assert (0<draws<=100 and 0<=first<100 and first+draws<=100) if phase=='random' else first==draws==0
     points={p['tokens_b']:p for p in read('../timeline/checkpoints.json')}
