@@ -45,7 +45,7 @@ def scan(files):
     for file in files:
         d=read(file)
         if 'values' in d:
-            strings=(v[1] for run in d['values'].values() for section in run['outputs'].values() for v in section)
+            strings=(v[1] for run in d['values'].values() for section in run['outputs'].values() for v in section if v[0] is not None)
         else:strings=(r['text'] for r in d['outputs'])
         for s in strings:
             if pattern.search(s):seen[s]=str(file)
