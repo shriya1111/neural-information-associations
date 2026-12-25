@@ -13,7 +13,7 @@ def main():
             for file in Path(phase).glob(f'{b}-*.gz'):
                 for name,row in read(file)['values'].items():
                     assert name not in values and row['neurons']==expected[name] and row['restored']
-                    f=lambda k:np.array([label(t[1],.8)=='F' for t in row['outputs'][k]],float)
+                    f=lambda k:np.array([(t[3][1] if t[0] is None else label(t[1],.8))=='F' for t in row['outputs'][k]],float)
                     values[name]=f('full')-f('wall')
             assert set(expected)<=values.keys()
         picks[b]={}

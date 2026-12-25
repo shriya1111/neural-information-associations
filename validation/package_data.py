@@ -17,7 +17,7 @@ def process(folder,backup):
         original=path.read_bytes()
         data=json.loads(gzip.decompress(original))
         if 'encoding' in data:continue
-        assert folder in ('ranked','follow','random','null')
+        assert folder in ('ranked','follow','random','null','search')
         copy=backup/path
         copy.parent.mkdir(parents=True,exist_ok=True)
         if copy.exists():assert copy.read_bytes()==original

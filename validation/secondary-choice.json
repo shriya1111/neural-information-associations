@@ -1,0 +1,22 @@
+{
+  "1505": {
+    "wide": "wide-64",
+    "local": "local-256",
+    "amplitude": "amplitude-512"
+  },
+  "2009": {
+    "wide": "wide-64",
+    "local": "local-128",
+    "amplitude": "amplitude-512"
+  },
+  "2604": {
+    "wide": "wide-16",
+    "local": "local-64",
+    "amplitude": "amplitude-256"
+  },
+  "2990": {
+    "wide": "wide-16",
+    "local": "local-64",
+    "amplitude": "amplitude-512"
+  }
+}
