@@ -12,16 +12,17 @@ for file in ['../lens/discovery.json','../lens/pairs.txt','../lens/lens_data.py'
 for file in ('ablate.py','testsuite.py','suite.json'):
     image=image.add_local_file(file,'/root/'+file)
 app=modal.App('gaperon-suppress-10')
-@app.function(image=image,gpu='A100-40GB',max_containers=10,timeout=1200,retries=0,scaledown_window=3)
+@app.function(image=image,gpu='A100-40GB',max_containers=24,timeout=650,retries=0,scaledown_window=3)
 def measure(task):
     from ablate import process
     return process(task)
 
 @app.local_entrypoint()
 def main(phase:str,checkpoints:str,first:int=0,draws:int=0,chunk:int=4):
-    from bank import jobs,read
-    assert phase in ('discovery','ranked','random') and 1<=chunk<=10
-    assert (0<draws<=100 and 0<=first<100 and first+draws<=100) if phase=='random' else first==draws==0
+    from bank import read
+    from alternative import design
+    assert phase in ('discovery','ranked','random','search','follow','null') and 1<=chunk<=6
+    assert (0<draws<=100 and 0<=first<100 and first+draws<=100) if phase in ('random','null') else first==draws==0
     points={p['tokens_b']:p for p in read('../timeline/checkpoints.json')}
     dest=Path(phase)
     dest.mkdir(exist_ok=True)
@@ -31,7 +32,7 @@ def main(phase:str,checkpoints:str,first:int=0,draws:int=0,chunk:int=4):
         existing=set()
         for path in dest.glob(f'{b}-*.json.gz'):
             existing.update(read(path)['values'])
-        pending=[(k,v) for k,v in jobs(b,phase,first,draws).items() if k not in existing]
+        pending=[(k,v) for k,v in design(b,phase,first,draws).items() if k not in existing]
         for i in range(0,len(pending),chunk):
             tasks.append((points[b],phase,pending[i:i+chunk]))
     print(len(tasks),'jobs',sum(len(j[2]) for j in tasks),'evaluations',flush=True)

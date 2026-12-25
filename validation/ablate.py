@@ -85,7 +85,7 @@ def process(task):
     start=time.monotonic()
     m,t,sha=load(point)
     m.requires_grad_(False)
-    if phase=='discovery':
+    if phase in ('discovery','search'):
         articles=json.load(open('discovery.json'))
         items={k:[[a['id'],a['context']+ENDS[k]] for a in articles] for k in ('full','wall')}
     else:items=json.load(open('suite.json'))
